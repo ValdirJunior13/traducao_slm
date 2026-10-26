@@ -1,0 +1,31 @@
+# Ambientes virtuais
+.venv/
+.venv-convert/
+venv/
+
+# Modelos e ferramentas compiladas
+models/
+vendor/
+*.gguf
+
+# Resultados locais
+outputs/
+
+# Datasets locais
+data/
+datasets/
+
+# Arquivos compactados
+*.zip
+*.tar
+*.gz
+
+# Cache Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Credenciais
+.env
+.env.*
+!.env.example

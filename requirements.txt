@@ -1,0 +1,12 @@
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.2
+matplotlib==3.10.1
+sacrebleu==2.5.1
+bert-score==0.3.13
+transformers==4.51.3
+huggingface-hub==0.30.2
+requests==2.32.3
+psutil==7.0.0
+langdetect==1.0.9
+portalocker==3.1.1

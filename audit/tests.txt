@@ -1,0 +1,16 @@
+Métricas: /tmp/tmptia2oj14/FP16/evaluations/8ea8a1e756c6
+Métricas: /tmp/tmptia2oj14/Q8_0/evaluations/8ea8a1e756c6
+Métricas: /tmp/tmptia2oj14/Q4_K_M/evaluations/8ea8a1e756c6
+Comparação: /tmp/tmptia2oj14/stats
+1/1 flores:00001 0.0s
+Completo; nada a gerar.
+test_alignment_nested_and_empty (test_pipeline.PipelineTests.test_alignment_nested_and_empty) ... ok
+test_failed_translation_blocks_evaluation (test_pipeline.PipelineTests.test_failed_translation_blocks_evaluation) ... ok
+test_holm_and_effect (test_pipeline.PipelineTests.test_holm_and_effect) ... ok
+test_real_lexical_statistics_and_pairing (test_pipeline.PipelineTests.test_real_lexical_statistics_and_pairing) ... ok
+test_resume_no_reference_leakage (test_pipeline.PipelineTests.test_resume_no_reference_leakage) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.072s
+
+OK

@@ -1,0 +1,82 @@
+{
+  "HuggingFaceTB/SmolLM2-135M-Instruct": {
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "all_results.json",
+      "config.json",
+      "eval_results.json",
+      "generation_config.json",
+      "merges.txt",
+      "model.safetensors",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "train_results.json",
+      "trainer_state.json",
+      "training_args.bin",
+      "vocab.json"
+    ]
+  },
+  "HuggingFaceTB/SmolLM2-360M-Instruct": {
+    "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "all_results.json",
+      "config.json",
+      "eval_results.json",
+      "generation_config.json",
+      "merges.txt",
+      "model.safetensors",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "train_results.json",
+      "trainer_state.json",
+      "training_args.bin",
+      "vocab.json"
+    ]
+  },
+  "HuggingFaceTB/SmolLM2-1.7B-Instruct": {
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "all_results.json",
+      "config.json",
+      "eval_results.json",
+      "generation_config.json",
+      "instructions_function_calling.md",
+      "merges.txt",
+      "model.safetensors",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "train_results.json",
+      "trainer_state.json",
+      "training_args.bin",
+      "vocab.json"
+    ]
+  },
+  "neuralmind/bert-large-portuguese-cased": {
+    "revision": "aa302f6ea73b759f7df9cad58bd272127b67ec28",
+    "files": [
+      ".gitattributes",
+      "README.md",
+      "added_tokens.json",
+      "config.json",
+      "flax_model.msgpack",
+      "pytorch_model.bin",
+      "special_tokens_map.json",
+      "tokenizer_config.json",
+      "vocab.txt"
+    ]
+  },
+  "ggml-org/llama.cpp": {
+    "revision": "4762ad7316dcdec20016ab5985fb46a27902204d",
+    "tag": "b6000",
+    "url": "https://github.com/ggml-org/llama.cpp"
+  }
+}
