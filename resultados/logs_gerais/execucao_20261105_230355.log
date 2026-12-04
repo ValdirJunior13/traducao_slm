@@ -1,0 +1,31 @@
+﻿**********************
+Início da transcrição do Windows PowerShell
+Hora de início: 20261105230355
+Nome de Usuário: DESKTOP-BD8J2TJ\Valdir Junior
+Executar como Usuário: DESKTOP-BD8J2TJ\Valdir Junior
+Nome da Configuração: 
+Computador: DESKTOP-BD8J2TJ (Microsoft Windows NT 10.0.19045.0)
+Aplicativo Host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\Valdir Junior\AppData\Local\Programs\Microsoft VS Code\261c84cb1e\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+ID do Processo: 33020
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcrição iniciada, o arquivo de saída é .\outputs\completo\execucao_20261105_230355.log
+
+[1/18] 135M | FP16 | flores
+
+
+Configuração concluída: outputs/completo/flores_135M_FP16
+
+[2/18] 135M | Q8_0 | flores
+
+**********************
+Fim da transcrição do Windows PowerShell
+Hora de término: 20261106000009
+**********************

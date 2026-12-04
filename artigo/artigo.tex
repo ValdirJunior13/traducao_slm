@@ -78,7 +78,7 @@ Os SmolLM2~\cite{allal2025smollm2} são modelos \textit{Transformer} apenas deco
 O llama.cpp~\cite{gerganov2023llamacpp} executa modelos no formato GGUF. No \textbf{FP16}, cada peso ocupa 16 bits. No \textbf{Q8\_0}, os pesos são divididos em blocos de 32 valores, cada um guardado em 8 bits com um fator de escala por bloco. Os \textbf{k-quants} agrupam os blocos em superblocos de 256 pesos com escalas também quantizadas. O \textbf{Q4\_K\_M} é uma receita mista: a maior parte dos tensores fica em 4 bits (Q4\_K) e alguns tensores sensíveis ficam em 6 bits (Q6\_K). Quando a dimensão de um tensor não é múltipla de 256, o quantizador recorre a outros formatos, como o Q5\_0, o que se mostrou relevante nos modelos menores (Seção~\ref{sec:eficiencia}).
 
 \subsection{Métricas}
-O \textbf{BLEU}~\cite{papineni2002bleu} é a média geométrica das precisões de \textit{n}-gramas de palavras (de 1 a 4) com penalidade de brevidade, calculada sobre o corpus. O \textbf{chrF}~\cite{popovic2015chrf} é uma medida F com $\beta=2$ sobre \textit{n}-gramas de caracteres e é mais tolerante a variações morfológicas, comuns no português. O \textbf{BERTScore}~\cite{zhang2020bertscore} alinha cada \textit{token} da hipótese ao \textit{token} mais similar da referência, pela similaridade de cosseno entre representações contextuais, e combina precisão e cobertura em um F1. A versão reescalada subtrai um valor de base, estimado em textos não relacionados, para espalhar a escala.
+O \textbf{BLEU}~\cite{papineni2002bleu} é a média geométrica das precisões de \textit{n}-gramas de palavras (de 1 a 4) com penalidade de brevidade, calculada sobre o corpus. O \textbf{chrF}~\cite{popovic2015chrf} é uma medida F com $\beta=2$ sobre \textit{n}-gramas de caracteres e é mais tolerante a variações morfológicas, comuns no português. O \textbf{BERTScore}~\cite{zhang2020bertscore} alinha cada \textit{token} da hipótese ao \textit{token} mais similar da referência, pela similaridade de cosseno entre representações contextuais, e combina precisão e cobertura em um F1. A versão reescalada subtrai um valor de base para espalhar a escala.
 
 \subsection{Testes estatísticos}
 As amostras são pareadas por frase. O teste de \textbf{Friedman}~\cite{friedman1937} verifica se há diferença entre três ou mais condições. Se houver, o teste de \textbf{Wilcoxon} pareado~\cite{wilcoxon1945} compara as condições duas a duas, e a correção de \textbf{Holm}~\cite{holm1979} controla o erro em múltiplas comparações. Com milhares de pares, o tamanho de efeito é mais informativo que o p-valor. O artigo original usa o $\delta$ de Cliff~\cite{cliff1993}; nós usamos a correlação \textit{rank-biserial} pareada~\cite{kerby2014}, $r_{rb}=(W^+-W^-)/(W^++W^-)$, em que $W^+$ e $W^-$ são as somas dos postos das diferenças positivas e negativas, e também a diferença de vitórias, $(\text{vitórias}-\text{derrotas})/N$.
@@ -180,7 +180,7 @@ Modelo & Precisão & BLEU & chrF & BERTSc. & BLEU & chrF & BERTSc. \\
 \end{figure}
 
 \subsection{Efeito do tamanho}
-Todas as comparações entre tamanhos na mesma precisão foram significativas (p ajustado $<10^{-124}$), nos dois conjuntos e nas três precisões. A Tabela~\ref{tab:tamanho} mostra os resultados em FP16. O ganho não é linear: o 135M fica praticamente no piso do BLEU, e a passagem de 360M para 1,7B multiplica o BLEU do FLORES por 5,7.
+Todas as comparações entre tamanhos na mesma precisão foram significativas (p ajustado $<10^{-100}$), nos dois conjuntos e nas três precisões. A Tabela~\ref{tab:tamanho} mostra os resultados em FP16. O ganho não é linear: o 135M fica praticamente no piso do BLEU, e a passagem de 360M para 1,7B multiplica o BLEU do FLORES por 5,7.
 
 \begin{table}[!tbp]
 \centering
@@ -202,27 +202,27 @@ Comparação & Conjunto & Diferença & Vitórias do maior & \textit{Rank-biseria
 \end{table}
 
 \subsection{Efeito da quantização}
-O teste de Friedman foi significativo para o BERTScore nos seis cenários ($p<10^{-9}$). A Tabela~\ref{tab:quant} mostra as comparações com o FP16. O Q8\_0 não se distinguiu do FP16 em nenhum caso, e a maior diferença absoluta foi de 0,004. O Q4\_K\_M piorou de forma significativa o 360M e o 1,7B, com efeito entre pequeno e médio. A perda relativa de BLEU foi maior no modelo menor: $-43\%$ no 360M e $-16\%$ no 1,7B no FLORES, e $-38\%$ e $-5\%$ no OPUS. No 135M a direção se inverte, o que a Seção~\ref{sec:falhas} explica.
+O teste de Friedman foi significativo para o BERTScore nos seis cenários ($p<10^{-4}$). A Tabela~\ref{tab:quant} mostra as comparações com o FP16. O Q8\_0 não se distinguiu do FP16 em nenhum caso, e a maior diferença absoluta foi de 0,004. O Q4\_K\_M piorou de forma significativa o 360M e o 1,7B, com efeito entre pequeno e médio. A perda relativa de BLEU foi maior no modelo menor: $-43\%$ no 360M e $-16\%$ no 1,7B no FLORES, e $-38\%$ e $-5\%$ no OPUS. No 135M a direção se inverte, o que a Seção~\ref{sec:falhas} explica.
 
 \begin{table}[!tbp]
 \centering
 \caption{Diferença média de BERTScore F1 por frase (FP16 $-$ quantizado). Sig.: rejeição após Holm.}
 \label{tab:quant}
 \small
-\begin{tabular}{@{}llrcrcr@{}}
+\begin{tabular}{@{}llrcrcrr@{}}
 \toprule
-& & \multicolumn{2}{c}{FP16 -- Q8\_0} & \multicolumn{3}{c}{FP16 -- Q4\_K\_M} \\
-\cmidrule(lr){3-4}\cmidrule(l){5-7}
-Modelo & Conjunto & Dif. & Sig. & Dif. & Sig. & \textit{Rank-biserial} \\
+& & \multicolumn{2}{c}{FP16 -- Q8\_0} & \multicolumn{4}{c}{FP16 -- Q4\_K\_M} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-8}
+Modelo & Conjunto & Dif. & Sig. & Dif. & Sig. & $r_{rb}$ & Dif.\ vit. \\
 \midrule
-135M & FLORES & $-0{,}003$ & não & $-0{,}008$ & sim* & $-0{,}13$ \\
-135M & OPUS   & $-0{,}004$ & não & $-0{,}031$ & sim* & $-0{,}29$ \\
-360M & FLORES & $+0{,}000$ & não & $+0{,}031$ & sim & $+0{,}31$ \\
-360M & OPUS   & $-0{,}001$ & não & $+0{,}019$ & sim & $+0{,}17$ \\
-1,7B & FLORES & $+0{,}001$ & não & $+0{,}025$ & sim & $+0{,}35$ \\
-1,7B & OPUS   & $+0{,}002$ & não & $+0{,}022$ & sim & $+0{,}33$ \\
+135M & FLORES & $-0{,}003$ & não & $-0{,}008$ & sim* & $-0{,}13$ & $-0{,}12$ \\
+135M & OPUS   & $-0{,}004$ & não & $-0{,}031$ & sim* & $-0{,}29$ & $-0{,}20$ \\
+360M & FLORES & $+0{,}000$ & não & $+0{,}031$ & sim & $+0{,}31$ & $+0{,}24$ \\
+360M & OPUS   & $-0{,}001$ & não & $+0{,}019$ & sim & $+0{,}17$ & $+0{,}10$ \\
+1,7B & FLORES & $+0{,}001$ & não & $+0{,}025$ & sim & $+0{,}35$ & $+0{,}26$ \\
+1,7B & OPUS   & $+0{,}002$ & não & $+0{,}022$ & sim & $+0{,}33$ & $+0{,}19$ \\
 \bottomrule
-\multicolumn{7}{@{}l}{\footnotesize * Significativa a favor do Q4\_K\_M.}
+\multicolumn{8}{@{}l}{\footnotesize * Significativa a favor do Q4\_K\_M. Dif.\ vit.\ = (vitórias $-$ derrotas)/$N$ do FP16.}
 \end{tabular}
 \end{table}
 
@@ -245,8 +245,9 @@ chrF, OPUS & $14{,}70 \pm 11{,}97$ & $20{,}91 \pm 12{,}87$ \\
 BERTScore F1, FLORES / OPUS & $0{,}65$ / $0{,}65$ (reescalado) & $0{,}62$ / $0{,}62$ (bruto; \nc) \\
 \midrule
 Maior perda do Q8\_0 (BERTScore) & 0,0069 (todas as famílias) & 0,004 \\
+Efeito do Q8\_0 & $|\delta|<0{,}06$ em todos os pares & $|$dif.\ vit.$|<0{,}06$ em todos \\
 Q4\_K\_M significativo & 6/15 (FLORES) e 9/15 (OPUS) configurações, todas as famílias & 2 de 3 tamanhos com perda em cada conjunto; o 135M com ``ganho'' \\
-Efeito 135M vs.\ 1,7B & $\delta=0{,}99$ & $|r_{rb}|=0{,}99$ nos dois conjuntos \\
+Efeito 135M vs.\ 1,7B & $\delta=0{,}99$ & $|r_{rb}|=0{,}99$; dif.\ vit.\ 0,97 (FLORES) e 0,95 (OPUS) \\
 135M não segue a instrução & sim (relato qualitativo) & sim (Seção~\ref{sec:falhas}) \\
 \bottomrule
 \end{tabular}
@@ -305,11 +306,9 @@ No 1,7B, o Q8\_0 custa 0,49 ponto de BLEU (diferença não significativa) e, em 
 
 \textbf{Os resultados foram reproduzidos?} Nas conclusões qualitativas, sim. Como no artigo original, o Q8\_0 não trouxe perda significativa (maior diferença de 0,004, abaixo do máximo de 0,0069 relatado), o Q4\_K\_M degradou os modelos de menor capacidade, o efeito do tamanho entre 135M e 1,7B foi praticamente máximo ($|r_{rb}|=0{,}99$, como o $\delta=0{,}99$ do artigo) e o 135M não seguiu a instrução. A conclusão do artigo de que o tamanho se correlaciona fracamente com a qualidade não é contradita: ela se refere a comparações entre famílias, e nós avaliamos uma só.
 
-\textbf{Diferenças e possíveis causas.} Numericamente, o chrF do FLORES ficou próximo do original (25,5 contra 24,2, bem dentro do desvio padrão), mas o BLEU do FLORES e as duas métricas do OPUS ficaram acima. Para o OPUS, a causa mais provável é o conjunto de dados: usamos os 2.000 pares do teste público, enquanto o artigo usou 9.271 pares obtidos por um procedimento não descrito. Para as demais diferenças, as hipóteses são as decisões que o artigo não especifica e que tivemos de tomar: o limite de 512 \textit{tokens}, a decodificação gulosa, o motor de inferência e o pós-processamento. Quanto ao tamanho de efeito, a \textit{rank-biserial} pondera a magnitude das diferenças e não está na mesma escala do $\delta$ de Cliff, então não aplicamos os limiares do artigo (por exemplo, $|\delta|<0{,}147$ como desprezível). A diferença de vitórias, mais próxima de uma dominância pareada, está disponível no repositório.
+\textbf{Diferenças e possíveis causas.} Numericamente, o chrF do FLORES ficou próximo do original (25,5 contra 24,2, bem dentro do desvio padrão), mas o BLEU do FLORES e as duas métricas do OPUS ficaram acima. Para o OPUS, a causa mais provável é o conjunto de dados: usamos os 2.000 pares do teste público, enquanto o artigo usou 9.271 pares obtidos por um procedimento não descrito. Para as demais diferenças, as hipóteses são as decisões que o artigo não especifica e que tivemos de tomar: o limite de 512 \textit{tokens}, a decodificação gulosa, o motor de inferência e o pós-processamento. Quanto ao tamanho de efeito, a \textit{rank-biserial} pondera a magnitude das diferenças e não está na mesma escala do $\delta$ de Cliff, então não aplicamos os limiares do artigo (por exemplo, $|\delta|<0{,}147$ como desprezível). Pela diferença de vitórias, a medida mais próxima de uma dominância pareada, o Q8\_0 ficou abaixo de 0,06 em módulo em todos os casos, como o $|\delta|<0{,}06$ do artigo, e o Q4\_K\_M teve efeito de 0,10 a 0,26 no 360M e no 1,7B, faixa próxima da relatada pelo artigo para o LLaMA 3.2 de 1B ($\delta\approx0{,}18$--$0{,}23$).
 
-\textbf{Limitações.} (i) Avaliamos a saída bruta, o que mistura a capacidade de traduzir com a obediência ao formato e penaliza mais os modelos pequenos. (ii) O BERTScore sem reescala comprime a escala: textos degenerados ou em inglês ainda recebem cerca de 0,5. (iii) Usamos um único \textit{prompt} e decodificação gulosa. (iv) O efeito do tamanho se confunde com o volume de treinamento, e o Q4\_K\_M não é uniforme entre os tamanhos. (v) Tempos e memória valem só para a nossa máquina.
-
-\textbf{Dificuldades.} Sem repositório dos autores, reconstruímos o \textit{pipeline} e documentamos como adaptações os detalhes não especificados; interrupções no Windows foram contornadas pela retomada.
+\textbf{Limitações e dificuldades.} (i) Avaliamos a saída bruta, o que mistura a capacidade de traduzir com a obediência ao formato e penaliza mais os modelos pequenos. (ii) O BERTScore sem reescala comprime a escala: textos degenerados ou em inglês ainda recebem cerca de 0,5. (iii) Usamos um único \textit{prompt} e decodificação gulosa. (iv) O efeito do tamanho se confunde com o volume de treinamento, e o Q4\_K\_M não é uniforme entre os tamanhos. (v) Tempos e memória valem só para a nossa máquina. Entre as dificuldades, a falta de repositório dos autores exigiu reconstruir o \textit{pipeline}, e interrupções no Windows foram contornadas pela retomada.
 
 \textbf{O que a extensão acrescentou.} Mostrou que a aparente melhora do 135M com 4 bits é um artefato do BERTScore, quantificou a troca entre qualidade e custo que o artigo só discute qualitativamente e revelou que ``Q4\_K\_M'' designa composições diferentes conforme o tamanho.
 

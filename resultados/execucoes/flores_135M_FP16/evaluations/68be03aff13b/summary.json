@@ -1,0 +1,20 @@
+{
+  "dataset": "flores",
+  "model": "135M",
+  "quantization": "FP16",
+  "n": 1012,
+  "bleu_corpus": 0.16918966261232982,
+  "chrf_corpus": 9.37834428157192,
+  "bert_f1_mean": 0.47914543818947475,
+  "bert_mode": "raw",
+  "mean_generation_seconds": 1.5794639070159693,
+  "estimated_full_generation_seconds": 1598.417473900161,
+  "evaluation_this_call_seconds": 3.1793804000044474,
+  "empty_count": 0,
+  "truncated_count": 674,
+  "suspect_language_count": 309,
+  "extra_explanation_count": 144,
+  "bert_truncated_count": 60,
+  "evaluation_signature": "68be03aff13b8b408bb7b25d83595cc1f8de9dfcdf4a332c66747f3d2086f28a",
+  "run_fingerprint": "6acced540dcd9634ffbb28847c0dfff9b0cc2966553d3d52c65bc34a1ef9634e"
+}

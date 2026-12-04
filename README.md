@@ -25,7 +25,7 @@ Avaliamos os três modelos **SmolLM2-Instruct (135M, 360M e 1,7B)** em três pre
 
 BERTScore F1 **sem reescala** (camada 24). Por isso não é diretamente comparável ao BERTScore reescalado do artigo; ver `METODOLOGIA.md`, seção 4.
 
-- **Tamanho:** é o fator de maior peso. Todas as comparações entre tamanhos têm p ajustado < 10⁻¹²⁴, e o 135M não chega a realizar a tarefa.
+- **Tamanho:** é o fator de maior peso. Todas as comparações entre tamanhos têm p ajustado < 10⁻¹⁰⁰, e o 135M não chega a realizar a tarefa.
 - **Q8_0:** sem diferença significativa em relação ao FP16 em nenhum dos 6 cenários, com arquivos cerca de 47% menores e até 1,7× mais vazão.
 - **Q4_K_M:** perda significativa no 360M e no 1,7B (−16% de BLEU no 1,7B, FLORES), em troca de 61–69% menos armazenamento e até 2,2× mais vazão.
 - **Em relação ao artigo:** a média da família SmolLM2 fica próxima no chrF do FLORES (25,5 contra 24,2) e acima nos demais casos; a discussão está no artigo.
@@ -77,7 +77,7 @@ python executar.py evaluate --run outputs/completo/flores_1.7B_Q8_0 --bert raw -
 python executar.py compare --factor quantization --evaluations <aval_FP16> <aval_Q8_0> <aval_Q4_K_M> --output outputs/comparacao/flores_1.7B
 ```
 
-`--allow-bert-truncation` foi necessário porque algumas saídas truncadas do 135M passam de 512 tokens BERT (de 60 a 114 casos por configuração). O truncamento fica registrado por frase.
+`--allow-bert-truncation` foi necessário porque algumas saídas longas passam de 512 tokens BERT (no 135M, de 12 a 114 casos por configuração; no 360M, até 8). O truncamento fica registrado por frase.
 
 ### Dados
 

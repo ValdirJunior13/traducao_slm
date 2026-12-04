@@ -51,7 +51,7 @@ def manter(resto: str, com_records: bool) -> bool:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("completos", help="resultados_completos.zip")
-    p.add_argument("analise", help="analise_<data>.zip")
+    p.add_argument("analise", nargs="?", help="analise_<data>.zip (opcional)")
     p.add_argument("--destino", default="resultados")
     p.add_argument("--com-records", action="store_true")
     a = p.parse_args()
@@ -60,13 +60,14 @@ def main() -> None:
 
     with zipfile.ZipFile(a.completos) as z:
         for membro in z.namelist():
-            if membro.endswith("/"):
+            nome = membro.replace("\\", "/")  # zips criados no Windows usam barra invertida
+            if nome.endswith("/"):
                 continue
-            m = CONFIG.search(membro)
+            m = CONFIG.search(nome)
             if m and manter(m.group(2), a.com_records):
                 alvo = destino / "execucoes" / m.group(1) / m.group(2)
-            elif not m and membro.lower().endswith((".log", ".txt", ".json")):
-                alvo = destino / "logs_gerais" / Path(membro).name  # logs de execução/retomada/erros
+            elif not m and nome.lower().endswith((".log", ".txt", ".json")):
+                alvo = destino / "logs_gerais" / Path(nome).name  # logs de execução/retomada/erros
             else:
                 continue
             n = copiar(z, membro, alvo)
@@ -74,10 +75,11 @@ def main() -> None:
             if n > 95 * 1024 * 1024:
                 grandes.append(alvo)
 
-    with zipfile.ZipFile(a.analise) as z:
+    with (zipfile.ZipFile(a.analise) if a.analise else zipfile.ZipFile(__import__("io").BytesIO(), "w")) as z:
         for membro in z.namelist():
-            if not membro.endswith("/"):
-                total += copiar(z, membro, destino / "analises" / membro)
+            nome = membro.replace("\\", "/")
+            if not nome.endswith("/"):
+                total += copiar(z, membro, destino / "analises" / nome)
 
     print(f"Copiado para {destino} ({total / 1024 / 1024:.1f} MB).")
     for g in grandes:

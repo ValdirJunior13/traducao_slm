@@ -1,0 +1,20 @@
+{
+  "dataset": "flores",
+  "model": "360M",
+  "quantization": "Q4_K_M",
+  "n": 20,
+  "bleu_corpus": 1.3489082843366802,
+  "chrf_corpus": 18.215022654042524,
+  "bert_f1_mean": 0.5887844651937485,
+  "bert_mode": "raw",
+  "mean_generation_seconds": 3.5245246650010813,
+  "estimated_full_generation_seconds": 3566.8189609810943,
+  "evaluation_this_call_seconds": 13.982474599964917,
+  "empty_count": 0,
+  "truncated_count": 5,
+  "suspect_language_count": 3,
+  "extra_explanation_count": 2,
+  "bert_truncated_count": 0,
+  "evaluation_signature": "68be03aff13b8b408bb7b25d83595cc1f8de9dfcdf4a332c66747f3d2086f28a",
+  "run_fingerprint": "5a487ec36572ebe3f2a8849968633790626d2ebbd7267369f3b995865cda5239"
+}

@@ -1,0 +1,47 @@
+{
+  "signature": "68be03aff13b8b408bb7b25d83595cc1f8de9dfcdf4a332c66747f3d2086f28a",
+  "input_sha256": "a15174786efa314a5978094e3e189a0c2da88938cb5e9de8185ffad8c07c4bb3",
+  "bleu": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.5.1",
+  "sentence_bleu_effective_order": true,
+  "chrf": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.5.1",
+  "bert_mode": "raw",
+  "environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.2",
+      "pandas": "2.2.3",
+      "sacrebleu": "2.5.1",
+      "bert-score": "0.3.13",
+      "torch": "2.6.0+cpu",
+      "transformers": "4.51.3",
+      "huggingface-hub": "0.30.2",
+      "langdetect": "1.0.9",
+      "matplotlib": "3.10.1",
+      "requests": "2.32.3",
+      "psutil": "7.0.0"
+    },
+    "code_sha256": {
+      "core.py": "e582159ee5dc62831e05fdd5ec3e573dbaf6bc8931e0f1247002b4d593e3a3a3",
+      "evaluate.py": "7dafdfe315c3197cfeb5a68a383d8251731d88eed4f8bb4a2c8bdb8f3400bbd6",
+      "generate.py": "004b79b3c23b0a79b55767855ee2cd5385faea29209535aff291a339a9e501b0",
+      "prepare.py": "78051ba5dc9903b156859a2bcf1a7df8a86d7ab0634c623ec12b43ce94ee9921",
+      "statistics.py": "f3ec89b48ea6dced5efb81b34559b460a81ec1ed56a50ad3c7e7a09a3572f137"
+    }
+  },
+  "bert_repo": "neuralmind/bert-large-portuguese-cased",
+  "bert_revision": "aa302f6ea73b759f7df9cad58bd272127b67ec28",
+  "bert_layers": 24,
+  "bert_idf": false,
+  "bert_rescaled": false,
+  "bert_tokenizer_fast": false,
+  "bert_device": "cpu",
+  "bert_batch_size": 4,
+  "bert_threads": 6,
+  "allow_bert_truncation": true,
+  "bert_max_length": 512,
+  "bert_truncation_side": "right",
+  "bert_hash": "C:\\Users\\Valdir Junior\\.cache\\huggingface\\hub\\models--neuralmind--bert-large-portuguese-cased\\snapshots\\aa302f6ea73b759f7df9cad58bd272127b67ec28_L24_no-idf_version=0.3.12(hug_trans=4.51.3)"
+}

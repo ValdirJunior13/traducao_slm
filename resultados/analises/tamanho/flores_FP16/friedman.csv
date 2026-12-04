@@ -1,0 +1,4 @@
+﻿metric,test,n,k,statistic,p_value,alpha
+bert_f1,Friedman,1012,3,1595.5023474178388,0.0,0.05
+sentence_bleu,Friedman,1012,3,1449.2285997031156,0.0,0.05
+sentence_chrf,Friedman,1012,3,1436.9226587595736,0.0,0.05

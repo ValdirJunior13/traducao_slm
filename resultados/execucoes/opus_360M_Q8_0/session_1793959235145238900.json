@@ -1,0 +1,25 @@
+{
+  "server_command": [
+    "C:\\pesquisa\\traducao_slm\\vendor\\llama.cpp\\build\\bin\\Release\\llama-server.exe",
+    "-m",
+    "C:\\pesquisa\\traducao_slm\\models\\360M\\Q8_0.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8099",
+    "-c",
+    "4096",
+    "-ngl",
+    "99",
+    "-t",
+    "6",
+    "-np",
+    "1",
+    "--no-context-shift"
+  ],
+  "peak_server_rss_bytes": 461185024,
+  "peak_system_used_bytes": 16299147264,
+  "vram": "Medir no Gerenciador de Tarefas; RSS não é VRAM.",
+  "load_seconds": 1.022601400007261,
+  "session_seconds": 842.2677134000114
+}

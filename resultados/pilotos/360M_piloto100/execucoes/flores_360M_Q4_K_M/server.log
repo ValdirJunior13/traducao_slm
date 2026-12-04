@@ -1,0 +1,1466 @@
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 6600 (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none
+build: 6000 (4762ad731) with MSVC 19.44.35224.0 for x64
+system info: n_threads = 6, n_threads_batch = 6, total_threads = 12
+
+system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+
+main: binding port with default address family
+main: HTTP server is listening, hostname: 127.0.0.1, port: 8099, http threads: 11
+main: loading model
+srv    load_model: loading model 'C:\pesquisa\traducao_slm\models\360M\Q4_K_M.gguf'
+llama_model_load_from_file_impl: using device Vulkan0 (AMD Radeon RX 6600) - 8176 MiB free
+llama_model_loader: loaded meta data with 37 key-value pairs and 290 tensors from C:\pesquisa\traducao_slm\models\360M\Q4_K_M.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Hf
+llama_model_loader: - kv   3:                         general.size_label str              = 362M
+llama_model_loader: - kv   4:                            general.license str              = apache-2.0
+llama_model_loader: - kv   5:                   general.base_model.count u32              = 1
+llama_model_loader: - kv   6:                  general.base_model.0.name str              = SmolLM2 360M
+llama_model_loader: - kv   7:          general.base_model.0.organization str              = HuggingFaceTB
+llama_model_loader: - kv   8:              general.base_model.0.repo_url str              = https://huggingface.co/HuggingFaceTB/...
+llama_model_loader: - kv   9:                               general.tags arr[str,4]       = ["safetensors", "onnx", "transformers...
+llama_model_loader: - kv  10:                          general.languages arr[str,1]       = ["en"]
+llama_model_loader: - kv  11:                          llama.block_count u32              = 32
+llama_model_loader: - kv  12:                       llama.context_length u32              = 8192
+llama_model_loader: - kv  13:                     llama.embedding_length u32              = 960
+llama_model_loader: - kv  14:                  llama.feed_forward_length u32              = 2560
+llama_model_loader: - kv  15:                 llama.attention.head_count u32              = 15
+llama_model_loader: - kv  16:              llama.attention.head_count_kv u32              = 5
+llama_model_loader: - kv  17:                       llama.rope.freq_base f32              = 100000.000000
+llama_model_loader: - kv  18:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+llama_model_loader: - kv  19:                 llama.attention.key_length u32              = 64
+llama_model_loader: - kv  20:               llama.attention.value_length u32              = 64
+llama_model_loader: - kv  21:                           llama.vocab_size u32              = 49152
+llama_model_loader: - kv  22:                 llama.rope.dimension_count u32              = 64
+llama_model_loader: - kv  23:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  24:                         tokenizer.ggml.pre str              = smollm
+llama_model_loader: - kv  25:                      tokenizer.ggml.tokens arr[str,49152]   = ["<|endoftext|>", "<|im_start|>", "<|...
+llama_model_loader: - kv  26:                  tokenizer.ggml.token_type arr[i32,49152]   = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.merges arr[str,48900]   = ["Ġ t", "Ġ a", "i n", "h e", "Ġ Ġ...
+llama_model_loader: - kv  28:                tokenizer.ggml.bos_token_id u32              = 1
+llama_model_loader: - kv  29:                tokenizer.ggml.eos_token_id u32              = 2
+llama_model_loader: - kv  30:            tokenizer.ggml.unknown_token_id u32              = 0
+llama_model_loader: - kv  31:            tokenizer.ggml.padding_token_id u32              = 2
+llama_model_loader: - kv  32:                    tokenizer.chat_template str              = {% for message in messages %}{% if lo...
+llama_model_loader: - kv  33:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  34:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  35:               general.quantization_version u32              = 2
+llama_model_loader: - kv  36:                          general.file_type u32              = 15
+llama_model_loader: - type  f32:   65 tensors
+llama_model_loader: - type q5_0:  176 tensors
+llama_model_loader: - type q8_0:   17 tensors
+llama_model_loader: - type q4_K:   16 tensors
+llama_model_loader: - type q6_K:   16 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 256.35 MiB (5.94 BPW) 
+load: special tokens cache size = 17
+load: token to piece cache size = 0.3170 MB
+print_info: arch             = llama
+print_info: vocab_only       = 0
+print_info: n_ctx_train      = 8192
+print_info: n_embd           = 960
+print_info: n_layer          = 32
+print_info: n_head           = 15
+print_info: n_head_kv        = 5
+print_info: n_rot            = 64
+print_info: n_swa            = 0
+print_info: is_swa_any       = 0
+print_info: n_embd_head_k    = 64
+print_info: n_embd_head_v    = 64
+print_info: n_gqa            = 3
+print_info: n_embd_k_gqa     = 320
+print_info: n_embd_v_gqa     = 320
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-05
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 0.0e+00
+print_info: f_attn_scale     = 0.0e+00
+print_info: n_ff             = 2560
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: causal attn      = 1
+print_info: pooling type     = 0
+print_info: rope type        = 0
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 100000.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 8192
+print_info: rope_finetuned   = unknown
+print_info: model type       = 3B
+print_info: model params     = 361.82 M
+print_info: general.name     = Hf
+print_info: vocab type       = BPE
+print_info: n_vocab          = 49152
+print_info: n_merges         = 48900
+print_info: BOS token        = 1 '<|im_start|>'
+print_info: EOS token        = 2 '<|im_end|>'
+print_info: EOT token        = 0 '<|endoftext|>'
+print_info: UNK token        = 0 '<|endoftext|>'
+print_info: PAD token        = 2 '<|im_end|>'
+print_info: LF token         = 198 'Ċ'
+print_info: FIM REP token    = 4 '<reponame>'
+print_info: EOG token        = 0 '<|endoftext|>'
+print_info: EOG token        = 2 '<|im_end|>'
+print_info: EOG token        = 4 '<reponame>'
+print_info: max token length = 162
+load_tensors: loading model tensors, this can take a while... (mmap = true)
+load_tensors: offloading 32 repeating layers to GPU
+load_tensors: offloading output layer to GPU
+load_tensors: offloaded 33/33 layers to GPU
+load_tensors:      Vulkan0 model buffer size =   256.35 MiB
+load_tensors:   CPU_Mapped model buffer size =    47.81 MiB
+.......................................................................
+llama_context: constructing llama_context
+llama_context: non-unified KV cache requires ggml_set_rows() - forcing unified KV cache
+llama_context: n_seq_max     = 1
+llama_context: n_ctx         = 4096
+llama_context: n_ctx_per_seq = 4096
+llama_context: n_batch       = 2048
+llama_context: n_ubatch      = 512
+llama_context: causal_attn   = 1
+llama_context: flash_attn    = 0
+llama_context: kv_unified    = true
+llama_context: freq_base     = 100000.0
+llama_context: freq_scale    = 1
+llama_context: n_ctx_per_seq (4096) < n_ctx_train (8192) -- the full capacity of the model will not be utilized
+llama_context: Vulkan_Host  output buffer size =     0.19 MiB
+llama_kv_cache_unified:    Vulkan0 KV buffer size =   160.00 MiB
+llama_kv_cache_unified: size =  160.00 MiB (  4096 cells,  32 layers,  1/ 1 seqs), K (f16):   80.00 MiB, V (f16):   80.00 MiB
+llama_kv_cache_unified: LLAMA_SET_ROWS=0, using old ggml_cpy() method for backwards compatibility
+llama_context:    Vulkan0 compute buffer size =   135.50 MiB
+llama_context: Vulkan_Host compute buffer size =     9.88 MiB
+llama_context: graph nodes  = 1190
+llama_context: graph splits = 2
+common_init_from_params: added <|endoftext|> logit bias = -inf
+common_init_from_params: added <|im_end|> logit bias = -inf
+common_init_from_params: added <reponame> logit bias = -inf
+common_init_from_params: setting dry_penalty_last_n to ctx_size = 4096
+common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+srv  log_server_r: request: GET /health 127.0.0.1 503
+srv          init: initializing slots, n_slots = 1
+slot         init: id  0 | task -1 | new slot n_ctx_slot = 4096
+main: model loaded
+main: chat template, chat_template: {% for message in messages %}{% if loop.first and messages[0]['role'] != 'system' %}{{ '<|im_start|>system
+You are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>
+' }}{% endif %}{{'<|im_start|>' + message['role'] + '
+' + message['content'] + '<|im_end|>' + '
+'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant
+' }}{% endif %}, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+main: server is listening on http://127.0.0.1:8099 - starting the main loop
+srv  update_slots: all slots are idle
+srv  log_server_r: request: GET /health 127.0.0.1 200
+srv  log_server_r: request: GET /props 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 0 | processing task
+slot update_slots: id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 79
+slot update_slots: id  0 | task 0 | kv cache rm [0, end)
+slot update_slots: id  0 | task 0 | prompt processing progress, n_past = 79, n_tokens = 79, progress = 1.000000
+slot update_slots: id  0 | task 0 | prompt done, n_past = 79, n_tokens = 79
+slot      release: id  0 | task 0 | stop processing: n_past = 122, truncated = 0
+slot print_timing: id  0 | task 0 | 
+prompt eval time =     199.78 ms /    79 tokens (    2.53 ms per token,   395.44 tokens per second)
+       eval time =    2230.44 ms /    44 tokens (   50.69 ms per token,    19.73 tokens per second)
+      total time =    2430.22 ms /   123 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 45 | processing task
+slot update_slots: id  0 | task 45 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 88
+slot update_slots: id  0 | task 45 | kv cache rm [0, end)
+slot update_slots: id  0 | task 45 | prompt processing progress, n_past = 88, n_tokens = 88, progress = 1.000000
+slot update_slots: id  0 | task 45 | prompt done, n_past = 88, n_tokens = 88
+slot      release: id  0 | task 45 | stop processing: n_past = 114, truncated = 0
+slot print_timing: id  0 | task 45 | 
+prompt eval time =     196.19 ms /    88 tokens (    2.23 ms per token,   448.53 tokens per second)
+       eval time =    1338.96 ms /    27 tokens (   49.59 ms per token,    20.16 tokens per second)
+      total time =    1535.15 ms /   115 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 73 | processing task
+slot update_slots: id  0 | task 73 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 94
+slot update_slots: id  0 | task 73 | kv cache rm [0, end)
+slot update_slots: id  0 | task 73 | prompt processing progress, n_past = 94, n_tokens = 94, progress = 1.000000
+slot update_slots: id  0 | task 73 | prompt done, n_past = 94, n_tokens = 94
+slot      release: id  0 | task 73 | stop processing: n_past = 176, truncated = 0
+slot print_timing: id  0 | task 73 | 
+prompt eval time =     210.58 ms /    94 tokens (    2.24 ms per token,   446.38 tokens per second)
+       eval time =    4358.85 ms /    83 tokens (   52.52 ms per token,    19.04 tokens per second)
+      total time =    4569.44 ms /   177 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 157 | processing task
+slot update_slots: id  0 | task 157 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 97
+slot update_slots: id  0 | task 157 | kv cache rm [0, end)
+slot update_slots: id  0 | task 157 | prompt processing progress, n_past = 97, n_tokens = 97, progress = 1.000000
+slot update_slots: id  0 | task 157 | prompt done, n_past = 97, n_tokens = 97
+slot      release: id  0 | task 157 | stop processing: n_past = 149, truncated = 0
+slot print_timing: id  0 | task 157 | 
+prompt eval time =     209.11 ms /    97 tokens (    2.16 ms per token,   463.88 tokens per second)
+       eval time =    2775.35 ms /    53 tokens (   52.37 ms per token,    19.10 tokens per second)
+      total time =    2984.46 ms /   150 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 211 | processing task
+slot update_slots: id  0 | task 211 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 78
+slot update_slots: id  0 | task 211 | kv cache rm [0, end)
+slot update_slots: id  0 | task 211 | prompt processing progress, n_past = 78, n_tokens = 78, progress = 1.000000
+slot update_slots: id  0 | task 211 | prompt done, n_past = 78, n_tokens = 78
+slot      release: id  0 | task 211 | stop processing: n_past = 589, truncated = 0
+slot print_timing: id  0 | task 211 | 
+prompt eval time =     173.99 ms /    78 tokens (    2.23 ms per token,   448.30 tokens per second)
+       eval time =   28032.50 ms /   512 tokens (   54.75 ms per token,    18.26 tokens per second)
+      total time =   28206.49 ms /   590 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 724 | processing task
+slot update_slots: id  0 | task 724 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 74
+slot update_slots: id  0 | task 724 | kv cache rm [0, end)
+slot update_slots: id  0 | task 724 | prompt processing progress, n_past = 74, n_tokens = 74, progress = 1.000000
+slot update_slots: id  0 | task 724 | prompt done, n_past = 74, n_tokens = 74
+slot      release: id  0 | task 724 | stop processing: n_past = 585, truncated = 0
+slot print_timing: id  0 | task 724 | 
+prompt eval time =     166.44 ms /    74 tokens (    2.25 ms per token,   444.61 tokens per second)
+       eval time =   27847.99 ms /   512 tokens (   54.39 ms per token,    18.39 tokens per second)
+      total time =   28014.43 ms /   586 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 1237 | processing task
+slot update_slots: id  0 | task 1237 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 94
+slot update_slots: id  0 | task 1237 | kv cache rm [0, end)
+slot update_slots: id  0 | task 1237 | prompt processing progress, n_past = 94, n_tokens = 94, progress = 1.000000
+slot update_slots: id  0 | task 1237 | prompt done, n_past = 94, n_tokens = 94
+slot      release: id  0 | task 1237 | stop processing: n_past = 137, truncated = 0
+slot print_timing: id  0 | task 1237 | 
+prompt eval time =     188.53 ms /    94 tokens (    2.01 ms per token,   498.60 tokens per second)
+       eval time =    2233.16 ms /    44 tokens (   50.75 ms per token,    19.70 tokens per second)
+      total time =    2421.69 ms /   138 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 1282 | processing task
+slot update_slots: id  0 | task 1282 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 90
+slot update_slots: id  0 | task 1282 | kv cache rm [0, end)
+slot update_slots: id  0 | task 1282 | prompt processing progress, n_past = 90, n_tokens = 90, progress = 1.000000
+slot update_slots: id  0 | task 1282 | prompt done, n_past = 90, n_tokens = 90
+slot      release: id  0 | task 1282 | stop processing: n_past = 155, truncated = 0
+slot print_timing: id  0 | task 1282 | 
+prompt eval time =     184.99 ms /    90 tokens (    2.06 ms per token,   486.51 tokens per second)
+       eval time =    3381.22 ms /    66 tokens (   51.23 ms per token,    19.52 tokens per second)
+      total time =    3566.21 ms /   156 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 1349 | processing task
+slot update_slots: id  0 | task 1349 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 84
+slot update_slots: id  0 | task 1349 | kv cache rm [0, end)
+slot update_slots: id  0 | task 1349 | prompt processing progress, n_past = 84, n_tokens = 84, progress = 1.000000
+slot update_slots: id  0 | task 1349 | prompt done, n_past = 84, n_tokens = 84
+slot      release: id  0 | task 1349 | stop processing: n_past = 135, truncated = 0
+slot print_timing: id  0 | task 1349 | 
+prompt eval time =     202.66 ms /    84 tokens (    2.41 ms per token,   414.48 tokens per second)
+       eval time =    2659.37 ms /    52 tokens (   51.14 ms per token,    19.55 tokens per second)
+      total time =    2862.03 ms /   136 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 1402 | processing task
+slot update_slots: id  0 | task 1402 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 94
+slot update_slots: id  0 | task 1402 | kv cache rm [0, end)
+slot update_slots: id  0 | task 1402 | prompt processing progress, n_past = 94, n_tokens = 94, progress = 1.000000
+slot update_slots: id  0 | task 1402 | prompt done, n_past = 94, n_tokens = 94
+slot      release: id  0 | task 1402 | stop processing: n_past = 146, truncated = 0
+slot print_timing: id  0 | task 1402 | 
+prompt eval time =     185.41 ms /    94 tokens (    1.97 ms per token,   506.98 tokens per second)
+       eval time =    2651.43 ms /    53 tokens (   50.03 ms per token,    19.99 tokens per second)
+      total time =    2836.84 ms /   147 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 1456 | processing task
+slot update_slots: id  0 | task 1456 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 98
+slot update_slots: id  0 | task 1456 | kv cache rm [0, end)
+slot update_slots: id  0 | task 1456 | prompt processing progress, n_past = 98, n_tokens = 98, progress = 1.000000
+slot update_slots: id  0 | task 1456 | prompt done, n_past = 98, n_tokens = 98
+slot      release: id  0 | task 1456 | stop processing: n_past = 609, truncated = 0
+slot print_timing: id  0 | task 1456 | 
+prompt eval time =     204.59 ms /    98 tokens (    2.09 ms per token,   479.02 tokens per second)
+       eval time =   27983.53 ms /   512 tokens (   54.66 ms per token,    18.30 tokens per second)
+      total time =   28188.11 ms /   610 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 1969 | processing task
+slot update_slots: id  0 | task 1969 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 83
+slot update_slots: id  0 | task 1969 | kv cache rm [0, end)
+slot update_slots: id  0 | task 1969 | prompt processing progress, n_past = 83, n_tokens = 83, progress = 1.000000
+slot update_slots: id  0 | task 1969 | prompt done, n_past = 83, n_tokens = 83
+slot      release: id  0 | task 1969 | stop processing: n_past = 594, truncated = 0
+slot print_timing: id  0 | task 1969 | 
+prompt eval time =     180.82 ms /    83 tokens (    2.18 ms per token,   459.01 tokens per second)
+       eval time =   28172.26 ms /   512 tokens (   55.02 ms per token,    18.17 tokens per second)
+      total time =   28353.08 ms /   595 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 2482 | processing task
+slot update_slots: id  0 | task 2482 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 82
+slot update_slots: id  0 | task 2482 | kv cache rm [0, end)
+slot update_slots: id  0 | task 2482 | prompt processing progress, n_past = 82, n_tokens = 82, progress = 1.000000
+slot update_slots: id  0 | task 2482 | prompt done, n_past = 82, n_tokens = 82
+slot      release: id  0 | task 2482 | stop processing: n_past = 127, truncated = 0
+slot print_timing: id  0 | task 2482 | 
+prompt eval time =     167.60 ms /    82 tokens (    2.04 ms per token,   489.27 tokens per second)
+       eval time =    2370.02 ms /    46 tokens (   51.52 ms per token,    19.41 tokens per second)
+      total time =    2537.61 ms /   128 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 2529 | processing task
+slot update_slots: id  0 | task 2529 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 96
+slot update_slots: id  0 | task 2529 | kv cache rm [0, end)
+slot update_slots: id  0 | task 2529 | prompt processing progress, n_past = 96, n_tokens = 96, progress = 1.000000
+slot update_slots: id  0 | task 2529 | prompt done, n_past = 96, n_tokens = 96
+slot      release: id  0 | task 2529 | stop processing: n_past = 126, truncated = 0
+slot print_timing: id  0 | task 2529 | 
+prompt eval time =     187.23 ms /    96 tokens (    1.95 ms per token,   512.75 tokens per second)
+       eval time =    1570.96 ms /    31 tokens (   50.68 ms per token,    19.73 tokens per second)
+      total time =    1758.19 ms /   127 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 2561 | processing task
+slot update_slots: id  0 | task 2561 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 86
+slot update_slots: id  0 | task 2561 | kv cache rm [0, end)
+slot update_slots: id  0 | task 2561 | prompt processing progress, n_past = 86, n_tokens = 86, progress = 1.000000
+slot update_slots: id  0 | task 2561 | prompt done, n_past = 86, n_tokens = 86
+slot      release: id  0 | task 2561 | stop processing: n_past = 133, truncated = 0
+slot print_timing: id  0 | task 2561 | 
+prompt eval time =     170.73 ms /    86 tokens (    1.99 ms per token,   503.71 tokens per second)
+       eval time =    2457.51 ms /    48 tokens (   51.20 ms per token,    19.53 tokens per second)
+      total time =    2628.24 ms /   134 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 2610 | processing task
+slot update_slots: id  0 | task 2610 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 89
+slot update_slots: id  0 | task 2610 | kv cache rm [0, end)
+slot update_slots: id  0 | task 2610 | prompt processing progress, n_past = 89, n_tokens = 89, progress = 1.000000
+slot update_slots: id  0 | task 2610 | prompt done, n_past = 89, n_tokens = 89
+slot      release: id  0 | task 2610 | stop processing: n_past = 119, truncated = 0
+slot print_timing: id  0 | task 2610 | 
+prompt eval time =     176.77 ms /    89 tokens (    1.99 ms per token,   503.48 tokens per second)
+       eval time =    1568.03 ms /    31 tokens (   50.58 ms per token,    19.77 tokens per second)
+      total time =    1744.80 ms /   120 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 2642 | processing task
+slot update_slots: id  0 | task 2642 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 114
+slot update_slots: id  0 | task 2642 | kv cache rm [0, end)
+slot update_slots: id  0 | task 2642 | prompt processing progress, n_past = 114, n_tokens = 114, progress = 1.000000
+slot update_slots: id  0 | task 2642 | prompt done, n_past = 114, n_tokens = 114
+slot      release: id  0 | task 2642 | stop processing: n_past = 170, truncated = 0
+slot print_timing: id  0 | task 2642 | 
+prompt eval time =     210.04 ms /   114 tokens (    1.84 ms per token,   542.76 tokens per second)
+       eval time =    2978.64 ms /    57 tokens (   52.26 ms per token,    19.14 tokens per second)
+      total time =    3188.67 ms /   171 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 2700 | processing task
+slot update_slots: id  0 | task 2700 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 90
+slot update_slots: id  0 | task 2700 | kv cache rm [0, end)
+slot update_slots: id  0 | task 2700 | prompt processing progress, n_past = 90, n_tokens = 90, progress = 1.000000
+slot update_slots: id  0 | task 2700 | prompt done, n_past = 90, n_tokens = 90
+slot      release: id  0 | task 2700 | stop processing: n_past = 601, truncated = 0
+slot print_timing: id  0 | task 2700 | 
+prompt eval time =     200.27 ms /    90 tokens (    2.23 ms per token,   449.38 tokens per second)
+       eval time =   28580.51 ms /   512 tokens (   55.82 ms per token,    17.91 tokens per second)
+      total time =   28780.78 ms /   602 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 3213 | processing task
+slot update_slots: id  0 | task 3213 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 93
+slot update_slots: id  0 | task 3213 | kv cache rm [0, end)
+slot update_slots: id  0 | task 3213 | prompt processing progress, n_past = 93, n_tokens = 93, progress = 1.000000
+slot update_slots: id  0 | task 3213 | prompt done, n_past = 93, n_tokens = 93
+slot      release: id  0 | task 3213 | stop processing: n_past = 161, truncated = 0
+slot print_timing: id  0 | task 3213 | 
+prompt eval time =     180.96 ms /    93 tokens (    1.95 ms per token,   513.94 tokens per second)
+       eval time =    3770.66 ms /    69 tokens (   54.65 ms per token,    18.30 tokens per second)
+      total time =    3951.61 ms /   162 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 3283 | processing task
+slot update_slots: id  0 | task 3283 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 91
+slot update_slots: id  0 | task 3283 | kv cache rm [0, end)
+slot update_slots: id  0 | task 3283 | prompt processing progress, n_past = 91, n_tokens = 91, progress = 1.000000
+slot update_slots: id  0 | task 3283 | prompt done, n_past = 91, n_tokens = 91
+slot      release: id  0 | task 3283 | stop processing: n_past = 139, truncated = 0
+slot print_timing: id  0 | task 3283 | 
+prompt eval time =     190.10 ms /    91 tokens (    2.09 ms per token,   478.69 tokens per second)
+       eval time =    2718.11 ms /    49 tokens (   55.47 ms per token,    18.03 tokens per second)
+      total time =    2908.21 ms /   140 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 3333 | processing task
+slot update_slots: id  0 | task 3333 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 104
+slot update_slots: id  0 | task 3333 | kv cache rm [0, end)
+slot update_slots: id  0 | task 3333 | prompt processing progress, n_past = 104, n_tokens = 104, progress = 1.000000
+slot update_slots: id  0 | task 3333 | prompt done, n_past = 104, n_tokens = 104
+slot      release: id  0 | task 3333 | stop processing: n_past = 189, truncated = 0
+slot print_timing: id  0 | task 3333 | 
+prompt eval time =     209.56 ms /   104 tokens (    2.01 ms per token,   496.29 tokens per second)
+       eval time =    4820.77 ms /    86 tokens (   56.06 ms per token,    17.84 tokens per second)
+      total time =    5030.32 ms /   190 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 3420 | processing task
+slot update_slots: id  0 | task 3420 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 84
+slot update_slots: id  0 | task 3420 | kv cache rm [0, end)
+slot update_slots: id  0 | task 3420 | prompt processing progress, n_past = 84, n_tokens = 84, progress = 1.000000
+slot update_slots: id  0 | task 3420 | prompt done, n_past = 84, n_tokens = 84
+slot      release: id  0 | task 3420 | stop processing: n_past = 115, truncated = 0
+slot print_timing: id  0 | task 3420 | 
+prompt eval time =     190.80 ms /    84 tokens (    2.27 ms per token,   440.26 tokens per second)
+       eval time =    1714.64 ms /    32 tokens (   53.58 ms per token,    18.66 tokens per second)
+      total time =    1905.43 ms /   116 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 3453 | processing task
+slot update_slots: id  0 | task 3453 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 71
+slot update_slots: id  0 | task 3453 | kv cache rm [0, end)
+slot update_slots: id  0 | task 3453 | prompt processing progress, n_past = 71, n_tokens = 71, progress = 1.000000
+slot update_slots: id  0 | task 3453 | prompt done, n_past = 71, n_tokens = 71
+slot      release: id  0 | task 3453 | stop processing: n_past = 88, truncated = 0
+slot print_timing: id  0 | task 3453 | 
+prompt eval time =     184.99 ms /    71 tokens (    2.61 ms per token,   383.80 tokens per second)
+       eval time =     923.23 ms /    18 tokens (   51.29 ms per token,    19.50 tokens per second)
+      total time =    1108.22 ms /    89 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 3472 | processing task
+slot update_slots: id  0 | task 3472 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 87
+slot update_slots: id  0 | task 3472 | kv cache rm [0, end)
+slot update_slots: id  0 | task 3472 | prompt processing progress, n_past = 87, n_tokens = 87, progress = 1.000000
+slot update_slots: id  0 | task 3472 | prompt done, n_past = 87, n_tokens = 87
+slot      release: id  0 | task 3472 | stop processing: n_past = 133, truncated = 0
+slot print_timing: id  0 | task 3472 | 
+prompt eval time =     198.95 ms /    87 tokens (    2.29 ms per token,   437.30 tokens per second)
+       eval time =    2420.62 ms /    47 tokens (   51.50 ms per token,    19.42 tokens per second)
+      total time =    2619.57 ms /   134 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 3520 | processing task
+slot update_slots: id  0 | task 3520 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 100
+slot update_slots: id  0 | task 3520 | kv cache rm [0, end)
+slot update_slots: id  0 | task 3520 | prompt processing progress, n_past = 100, n_tokens = 100, progress = 1.000000
+slot update_slots: id  0 | task 3520 | prompt done, n_past = 100, n_tokens = 100
+slot      release: id  0 | task 3520 | stop processing: n_past = 130, truncated = 0
+slot print_timing: id  0 | task 3520 | 
+prompt eval time =     206.04 ms /   100 tokens (    2.06 ms per token,   485.34 tokens per second)
+       eval time =    1525.31 ms /    31 tokens (   49.20 ms per token,    20.32 tokens per second)
+      total time =    1731.35 ms /   131 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 3552 | processing task
+slot update_slots: id  0 | task 3552 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 77
+slot update_slots: id  0 | task 3552 | kv cache rm [0, end)
+slot update_slots: id  0 | task 3552 | prompt processing progress, n_past = 77, n_tokens = 77, progress = 1.000000
+slot update_slots: id  0 | task 3552 | prompt done, n_past = 77, n_tokens = 77
+slot      release: id  0 | task 3552 | stop processing: n_past = 103, truncated = 0
+slot print_timing: id  0 | task 3552 | 
+prompt eval time =     197.20 ms /    77 tokens (    2.56 ms per token,   390.46 tokens per second)
+       eval time =    1368.29 ms /    27 tokens (   50.68 ms per token,    19.73 tokens per second)
+      total time =    1565.49 ms /   104 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 3580 | processing task
+slot update_slots: id  0 | task 3580 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 84
+slot update_slots: id  0 | task 3580 | kv cache rm [0, end)
+slot update_slots: id  0 | task 3580 | prompt processing progress, n_past = 84, n_tokens = 84, progress = 1.000000
+slot update_slots: id  0 | task 3580 | prompt done, n_past = 84, n_tokens = 84
+slot      release: id  0 | task 3580 | stop processing: n_past = 595, truncated = 0
+slot print_timing: id  0 | task 3580 | 
+prompt eval time =     181.97 ms /    84 tokens (    2.17 ms per token,   461.61 tokens per second)
+       eval time =   28402.49 ms /   512 tokens (   55.47 ms per token,    18.03 tokens per second)
+      total time =   28584.46 ms /   596 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4093 | processing task
+slot update_slots: id  0 | task 4093 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 90
+slot update_slots: id  0 | task 4093 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4093 | prompt processing progress, n_past = 90, n_tokens = 90, progress = 1.000000
+slot update_slots: id  0 | task 4093 | prompt done, n_past = 90, n_tokens = 90
+slot      release: id  0 | task 4093 | stop processing: n_past = 601, truncated = 0
+slot print_timing: id  0 | task 4093 | 
+prompt eval time =     193.10 ms /    90 tokens (    2.15 ms per token,   466.09 tokens per second)
+       eval time =   27861.99 ms /   512 tokens (   54.42 ms per token,    18.38 tokens per second)
+      total time =   28055.08 ms /   602 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4606 | processing task
+slot update_slots: id  0 | task 4606 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 80
+slot update_slots: id  0 | task 4606 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4606 | prompt processing progress, n_past = 80, n_tokens = 80, progress = 1.000000
+slot update_slots: id  0 | task 4606 | prompt done, n_past = 80, n_tokens = 80
+slot      release: id  0 | task 4606 | stop processing: n_past = 106, truncated = 0
+slot print_timing: id  0 | task 4606 | 
+prompt eval time =     175.07 ms /    80 tokens (    2.19 ms per token,   456.95 tokens per second)
+       eval time =    1408.94 ms /    27 tokens (   52.18 ms per token,    19.16 tokens per second)
+      total time =    1584.02 ms /   107 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4634 | processing task
+slot update_slots: id  0 | task 4634 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 92
+slot update_slots: id  0 | task 4634 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4634 | prompt processing progress, n_past = 92, n_tokens = 92, progress = 1.000000
+slot update_slots: id  0 | task 4634 | prompt done, n_past = 92, n_tokens = 92
+slot      release: id  0 | task 4634 | stop processing: n_past = 154, truncated = 0
+slot print_timing: id  0 | task 4634 | 
+prompt eval time =     182.65 ms /    92 tokens (    1.99 ms per token,   503.69 tokens per second)
+       eval time =    3374.09 ms /    63 tokens (   53.56 ms per token,    18.67 tokens per second)
+      total time =    3556.74 ms /   155 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4698 | processing task
+slot update_slots: id  0 | task 4698 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 82
+slot update_slots: id  0 | task 4698 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4698 | prompt processing progress, n_past = 82, n_tokens = 82, progress = 1.000000
+slot update_slots: id  0 | task 4698 | prompt done, n_past = 82, n_tokens = 82
+slot      release: id  0 | task 4698 | stop processing: n_past = 118, truncated = 0
+slot print_timing: id  0 | task 4698 | 
+prompt eval time =     170.53 ms /    82 tokens (    2.08 ms per token,   480.87 tokens per second)
+       eval time =    1941.70 ms /    37 tokens (   52.48 ms per token,    19.06 tokens per second)
+      total time =    2112.23 ms /   119 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4736 | processing task
+slot update_slots: id  0 | task 4736 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 91
+slot update_slots: id  0 | task 4736 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4736 | prompt processing progress, n_past = 91, n_tokens = 91, progress = 1.000000
+slot update_slots: id  0 | task 4736 | prompt done, n_past = 91, n_tokens = 91
+slot      release: id  0 | task 4736 | stop processing: n_past = 129, truncated = 0
+slot print_timing: id  0 | task 4736 | 
+prompt eval time =     184.17 ms /    91 tokens (    2.02 ms per token,   494.11 tokens per second)
+       eval time =    2108.88 ms /    39 tokens (   54.07 ms per token,    18.49 tokens per second)
+      total time =    2293.05 ms /   130 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4776 | processing task
+slot update_slots: id  0 | task 4776 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 94
+slot update_slots: id  0 | task 4776 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4776 | prompt processing progress, n_past = 94, n_tokens = 94, progress = 1.000000
+slot update_slots: id  0 | task 4776 | prompt done, n_past = 94, n_tokens = 94
+slot      release: id  0 | task 4776 | stop processing: n_past = 129, truncated = 0
+slot print_timing: id  0 | task 4776 | 
+prompt eval time =     188.46 ms /    94 tokens (    2.00 ms per token,   498.79 tokens per second)
+       eval time =    1910.29 ms /    36 tokens (   53.06 ms per token,    18.85 tokens per second)
+      total time =    2098.74 ms /   130 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4813 | processing task
+slot update_slots: id  0 | task 4813 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 88
+slot update_slots: id  0 | task 4813 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4813 | prompt processing progress, n_past = 88, n_tokens = 88, progress = 1.000000
+slot update_slots: id  0 | task 4813 | prompt done, n_past = 88, n_tokens = 88
+slot      release: id  0 | task 4813 | stop processing: n_past = 129, truncated = 0
+slot print_timing: id  0 | task 4813 | 
+prompt eval time =     199.22 ms /    88 tokens (    2.26 ms per token,   441.71 tokens per second)
+       eval time =    2236.87 ms /    42 tokens (   53.26 ms per token,    18.78 tokens per second)
+      total time =    2436.10 ms /   130 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4856 | processing task
+slot update_slots: id  0 | task 4856 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 77
+slot update_slots: id  0 | task 4856 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4856 | prompt processing progress, n_past = 77, n_tokens = 77, progress = 1.000000
+slot update_slots: id  0 | task 4856 | prompt done, n_past = 77, n_tokens = 77
+slot      release: id  0 | task 4856 | stop processing: n_past = 107, truncated = 0
+slot print_timing: id  0 | task 4856 | 
+prompt eval time =     184.43 ms /    77 tokens (    2.40 ms per token,   417.49 tokens per second)
+       eval time =    1639.09 ms /    31 tokens (   52.87 ms per token,    18.91 tokens per second)
+      total time =    1823.52 ms /   108 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4888 | processing task
+slot update_slots: id  0 | task 4888 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 85
+slot update_slots: id  0 | task 4888 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4888 | prompt processing progress, n_past = 85, n_tokens = 85, progress = 1.000000
+slot update_slots: id  0 | task 4888 | prompt done, n_past = 85, n_tokens = 85
+slot      release: id  0 | task 4888 | stop processing: n_past = 132, truncated = 0
+slot print_timing: id  0 | task 4888 | 
+prompt eval time =     196.86 ms /    85 tokens (    2.32 ms per token,   431.79 tokens per second)
+       eval time =    2543.30 ms /    48 tokens (   52.99 ms per token,    18.87 tokens per second)
+      total time =    2740.16 ms /   133 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4937 | processing task
+slot update_slots: id  0 | task 4937 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 89
+slot update_slots: id  0 | task 4937 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4937 | prompt processing progress, n_past = 89, n_tokens = 89, progress = 1.000000
+slot update_slots: id  0 | task 4937 | prompt done, n_past = 89, n_tokens = 89
+slot      release: id  0 | task 4937 | stop processing: n_past = 143, truncated = 0
+slot print_timing: id  0 | task 4937 | 
+prompt eval time =     192.68 ms /    89 tokens (    2.16 ms per token,   461.91 tokens per second)
+       eval time =    2935.71 ms /    55 tokens (   53.38 ms per token,    18.73 tokens per second)
+      total time =    3128.39 ms /   144 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 4993 | processing task
+slot update_slots: id  0 | task 4993 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 75
+slot update_slots: id  0 | task 4993 | kv cache rm [0, end)
+slot update_slots: id  0 | task 4993 | prompt processing progress, n_past = 75, n_tokens = 75, progress = 1.000000
+slot update_slots: id  0 | task 4993 | prompt done, n_past = 75, n_tokens = 75
+slot      release: id  0 | task 4993 | stop processing: n_past = 120, truncated = 0
+slot print_timing: id  0 | task 4993 | 
+prompt eval time =     179.98 ms /    75 tokens (    2.40 ms per token,   416.71 tokens per second)
+       eval time =    2380.80 ms /    46 tokens (   51.76 ms per token,    19.32 tokens per second)
+      total time =    2560.78 ms /   121 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 5040 | processing task
+slot update_slots: id  0 | task 5040 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 92
+slot update_slots: id  0 | task 5040 | kv cache rm [0, end)
+slot update_slots: id  0 | task 5040 | prompt processing progress, n_past = 92, n_tokens = 92, progress = 1.000000
+slot update_slots: id  0 | task 5040 | prompt done, n_past = 92, n_tokens = 92
+slot      release: id  0 | task 5040 | stop processing: n_past = 150, truncated = 0
+slot print_timing: id  0 | task 5040 | 
+prompt eval time =     185.50 ms /    92 tokens (    2.02 ms per token,   495.96 tokens per second)
+       eval time =    3041.15 ms /    59 tokens (   51.54 ms per token,    19.40 tokens per second)
+      total time =    3226.65 ms /   151 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 5100 | processing task
+slot update_slots: id  0 | task 5100 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 71
+slot update_slots: id  0 | task 5100 | kv cache rm [0, end)
+slot update_slots: id  0 | task 5100 | prompt processing progress, n_past = 71, n_tokens = 71, progress = 1.000000
+slot update_slots: id  0 | task 5100 | prompt done, n_past = 71, n_tokens = 71
+slot      release: id  0 | task 5100 | stop processing: n_past = 86, truncated = 0
+slot print_timing: id  0 | task 5100 | 
+prompt eval time =     156.38 ms /    71 tokens (    2.20 ms per token,   454.02 tokens per second)
+       eval time =     801.07 ms /    16 tokens (   50.07 ms per token,    19.97 tokens per second)
+      total time =     957.45 ms /    87 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 5117 | processing task
+slot update_slots: id  0 | task 5117 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 77
+slot update_slots: id  0 | task 5117 | kv cache rm [0, end)
+slot update_slots: id  0 | task 5117 | prompt processing progress, n_past = 77, n_tokens = 77, progress = 1.000000
+slot update_slots: id  0 | task 5117 | prompt done, n_past = 77, n_tokens = 77
+slot      release: id  0 | task 5117 | stop processing: n_past = 141, truncated = 0
+slot print_timing: id  0 | task 5117 | 
+prompt eval time =     167.03 ms /    77 tokens (    2.17 ms per token,   460.99 tokens per second)
+       eval time =    3440.52 ms /    65 tokens (   52.93 ms per token,    18.89 tokens per second)
+      total time =    3607.55 ms /   142 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 5183 | processing task
+slot update_slots: id  0 | task 5183 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 84
+slot update_slots: id  0 | task 5183 | kv cache rm [0, end)
+slot update_slots: id  0 | task 5183 | prompt processing progress, n_past = 84, n_tokens = 84, progress = 1.000000
+slot update_slots: id  0 | task 5183 | prompt done, n_past = 84, n_tokens = 84
+slot      release: id  0 | task 5183 | stop processing: n_past = 120, truncated = 0
+slot print_timing: id  0 | task 5183 | 
+prompt eval time =     183.39 ms /    84 tokens (    2.18 ms per token,   458.03 tokens per second)
+       eval time =    1929.00 ms /    37 tokens (   52.14 ms per token,    19.18 tokens per second)
+      total time =    2112.39 ms /   121 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 5221 | processing task
+slot update_slots: id  0 | task 5221 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 88
+slot update_slots: id  0 | task 5221 | kv cache rm [0, end)
+slot update_slots: id  0 | task 5221 | prompt processing progress, n_past = 88, n_tokens = 88, progress = 1.000000
+slot update_slots: id  0 | task 5221 | prompt done, n_past = 88, n_tokens = 88
+slot      release: id  0 | task 5221 | stop processing: n_past = 192, truncated = 0
+slot print_timing: id  0 | task 5221 | 
+prompt eval time =     189.76 ms /    88 tokens (    2.16 ms per token,   463.75 tokens per second)
+       eval time =    5644.81 ms /   105 tokens (   53.76 ms per token,    18.60 tokens per second)
+      total time =    5834.56 ms /   193 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 5327 | processing task
+slot update_slots: id  0 | task 5327 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 85
+slot update_slots: id  0 | task 5327 | kv cache rm [0, end)
+slot update_slots: id  0 | task 5327 | prompt processing progress, n_past = 85, n_tokens = 85, progress = 1.000000
+slot update_slots: id  0 | task 5327 | prompt done, n_past = 85, n_tokens = 85
+slot      release: id  0 | task 5327 | stop processing: n_past = 121, truncated = 0
+slot print_timing: id  0 | task 5327 | 
+prompt eval time =     182.66 ms /    85 tokens (    2.15 ms per token,   465.34 tokens per second)
+       eval time =    1935.78 ms /    37 tokens (   52.32 ms per token,    19.11 tokens per second)
+      total time =    2118.44 ms /   122 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 5365 | processing task
+slot update_slots: id  0 | task 5365 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 94
+slot update_slots: id  0 | task 5365 | kv cache rm [0, end)
+slot update_slots: id  0 | task 5365 | prompt processing progress, n_past = 94, n_tokens = 94, progress = 1.000000
+slot update_slots: id  0 | task 5365 | prompt done, n_past = 94, n_tokens = 94
+slot      release: id  0 | task 5365 | stop processing: n_past = 146, truncated = 0
+slot print_timing: id  0 | task 5365 | 
+prompt eval time =     202.31 ms /    94 tokens (    2.15 ms per token,   464.63 tokens per second)
+       eval time =    2811.99 ms /    53 tokens (   53.06 ms per token,    18.85 tokens per second)
+      total time =    3014.30 ms /   147 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 5419 | processing task
+slot update_slots: id  0 | task 5419 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 99
+slot update_slots: id  0 | task 5419 | kv cache rm [0, end)
+slot update_slots: id  0 | task 5419 | prompt processing progress, n_past = 99, n_tokens = 99, progress = 1.000000
+slot update_slots: id  0 | task 5419 | prompt done, n_past = 99, n_tokens = 99
+slot      release: id  0 | task 5419 | stop processing: n_past = 176, truncated = 0
+slot print_timing: id  0 | task 5419 | 
+prompt eval time =     196.80 ms /    99 tokens (    1.99 ms per token,   503.06 tokens per second)
+       eval time =    4253.22 ms /    78 tokens (   54.53 ms per token,    18.34 tokens per second)
+      total time =    4450.01 ms /   177 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 5498 | processing task
+slot update_slots: id  0 | task 5498 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 90
+slot update_slots: id  0 | task 5498 | kv cache rm [0, end)
+slot update_slots: id  0 | task 5498 | prompt processing progress, n_past = 90, n_tokens = 90, progress = 1.000000
+slot update_slots: id  0 | task 5498 | prompt done, n_past = 90, n_tokens = 90
+slot      release: id  0 | task 5498 | stop processing: n_past = 601, truncated = 0
+slot print_timing: id  0 | task 5498 | 
+prompt eval time =     184.13 ms /    90 tokens (    2.05 ms per token,   488.80 tokens per second)
+       eval time =   28860.44 ms /   512 tokens (   56.37 ms per token,    17.74 tokens per second)
+      total time =   29044.56 ms /   602 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6011 | processing task
+slot update_slots: id  0 | task 6011 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 83
+slot update_slots: id  0 | task 6011 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6011 | prompt processing progress, n_past = 83, n_tokens = 83, progress = 1.000000
+slot update_slots: id  0 | task 6011 | prompt done, n_past = 83, n_tokens = 83
+slot      release: id  0 | task 6011 | stop processing: n_past = 123, truncated = 0
+slot print_timing: id  0 | task 6011 | 
+prompt eval time =     163.63 ms /    83 tokens (    1.97 ms per token,   507.24 tokens per second)
+       eval time =    2143.23 ms /    41 tokens (   52.27 ms per token,    19.13 tokens per second)
+      total time =    2306.86 ms /   124 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6053 | processing task
+slot update_slots: id  0 | task 6053 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 79
+slot update_slots: id  0 | task 6053 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6053 | prompt processing progress, n_past = 79, n_tokens = 79, progress = 1.000000
+slot update_slots: id  0 | task 6053 | prompt done, n_past = 79, n_tokens = 79
+slot      release: id  0 | task 6053 | stop processing: n_past = 111, truncated = 0
+slot print_timing: id  0 | task 6053 | 
+prompt eval time =     160.33 ms /    79 tokens (    2.03 ms per token,   492.72 tokens per second)
+       eval time =    1718.02 ms /    33 tokens (   52.06 ms per token,    19.21 tokens per second)
+      total time =    1878.35 ms /   112 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6087 | processing task
+slot update_slots: id  0 | task 6087 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 79
+slot update_slots: id  0 | task 6087 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6087 | prompt processing progress, n_past = 79, n_tokens = 79, progress = 1.000000
+slot update_slots: id  0 | task 6087 | prompt done, n_past = 79, n_tokens = 79
+slot      release: id  0 | task 6087 | stop processing: n_past = 119, truncated = 0
+slot print_timing: id  0 | task 6087 | 
+prompt eval time =     179.31 ms /    79 tokens (    2.27 ms per token,   440.59 tokens per second)
+       eval time =    2191.13 ms /    41 tokens (   53.44 ms per token,    18.71 tokens per second)
+      total time =    2370.44 ms /   120 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6129 | processing task
+slot update_slots: id  0 | task 6129 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 76
+slot update_slots: id  0 | task 6129 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6129 | prompt processing progress, n_past = 76, n_tokens = 76, progress = 1.000000
+slot update_slots: id  0 | task 6129 | prompt done, n_past = 76, n_tokens = 76
+slot      release: id  0 | task 6129 | stop processing: n_past = 106, truncated = 0
+slot print_timing: id  0 | task 6129 | 
+prompt eval time =     164.98 ms /    76 tokens (    2.17 ms per token,   460.65 tokens per second)
+       eval time =    1676.18 ms /    31 tokens (   54.07 ms per token,    18.49 tokens per second)
+      total time =    1841.16 ms /   107 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6161 | processing task
+slot update_slots: id  0 | task 6161 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 86
+slot update_slots: id  0 | task 6161 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6161 | prompt processing progress, n_past = 86, n_tokens = 86, progress = 1.000000
+slot update_slots: id  0 | task 6161 | prompt done, n_past = 86, n_tokens = 86
+slot      release: id  0 | task 6161 | stop processing: n_past = 144, truncated = 0
+slot print_timing: id  0 | task 6161 | 
+prompt eval time =     183.06 ms /    86 tokens (    2.13 ms per token,   469.78 tokens per second)
+       eval time =    3226.27 ms /    59 tokens (   54.68 ms per token,    18.29 tokens per second)
+      total time =    3409.34 ms /   145 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6221 | processing task
+slot update_slots: id  0 | task 6221 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 75
+slot update_slots: id  0 | task 6221 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6221 | prompt processing progress, n_past = 75, n_tokens = 75, progress = 1.000000
+slot update_slots: id  0 | task 6221 | prompt done, n_past = 75, n_tokens = 75
+slot      release: id  0 | task 6221 | stop processing: n_past = 97, truncated = 0
+slot print_timing: id  0 | task 6221 | 
+prompt eval time =     174.31 ms /    75 tokens (    2.32 ms per token,   430.26 tokens per second)
+       eval time =    1253.52 ms /    23 tokens (   54.50 ms per token,    18.35 tokens per second)
+      total time =    1427.84 ms /    98 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6245 | processing task
+slot update_slots: id  0 | task 6245 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 93
+slot update_slots: id  0 | task 6245 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6245 | prompt processing progress, n_past = 93, n_tokens = 93, progress = 1.000000
+slot update_slots: id  0 | task 6245 | prompt done, n_past = 93, n_tokens = 93
+slot      release: id  0 | task 6245 | stop processing: n_past = 153, truncated = 0
+slot print_timing: id  0 | task 6245 | 
+prompt eval time =     185.95 ms /    93 tokens (    2.00 ms per token,   500.13 tokens per second)
+       eval time =    3345.00 ms /    61 tokens (   54.84 ms per token,    18.24 tokens per second)
+      total time =    3530.95 ms /   154 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6307 | processing task
+slot update_slots: id  0 | task 6307 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 96
+slot update_slots: id  0 | task 6307 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6307 | prompt processing progress, n_past = 96, n_tokens = 96, progress = 1.000000
+slot update_slots: id  0 | task 6307 | prompt done, n_past = 96, n_tokens = 96
+slot      release: id  0 | task 6307 | stop processing: n_past = 125, truncated = 0
+slot print_timing: id  0 | task 6307 | 
+prompt eval time =     227.63 ms /    96 tokens (    2.37 ms per token,   421.74 tokens per second)
+       eval time =    1546.17 ms /    30 tokens (   51.54 ms per token,    19.40 tokens per second)
+      total time =    1773.79 ms /   126 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6338 | processing task
+slot update_slots: id  0 | task 6338 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 83
+slot update_slots: id  0 | task 6338 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6338 | prompt processing progress, n_past = 83, n_tokens = 83, progress = 1.000000
+slot update_slots: id  0 | task 6338 | prompt done, n_past = 83, n_tokens = 83
+slot      release: id  0 | task 6338 | stop processing: n_past = 133, truncated = 0
+slot print_timing: id  0 | task 6338 | 
+prompt eval time =     199.89 ms /    83 tokens (    2.41 ms per token,   415.23 tokens per second)
+       eval time =    2722.84 ms /    51 tokens (   53.39 ms per token,    18.73 tokens per second)
+      total time =    2922.73 ms /   134 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6390 | processing task
+slot update_slots: id  0 | task 6390 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 89
+slot update_slots: id  0 | task 6390 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6390 | prompt processing progress, n_past = 89, n_tokens = 89, progress = 1.000000
+slot update_slots: id  0 | task 6390 | prompt done, n_past = 89, n_tokens = 89
+slot      release: id  0 | task 6390 | stop processing: n_past = 600, truncated = 0
+slot print_timing: id  0 | task 6390 | 
+prompt eval time =     204.12 ms /    89 tokens (    2.29 ms per token,   436.02 tokens per second)
+       eval time =   28555.27 ms /   512 tokens (   55.77 ms per token,    17.93 tokens per second)
+      total time =   28759.39 ms /   601 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6903 | processing task
+slot update_slots: id  0 | task 6903 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 73
+slot update_slots: id  0 | task 6903 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6903 | prompt processing progress, n_past = 73, n_tokens = 73, progress = 1.000000
+slot update_slots: id  0 | task 6903 | prompt done, n_past = 73, n_tokens = 73
+slot      release: id  0 | task 6903 | stop processing: n_past = 96, truncated = 0
+slot print_timing: id  0 | task 6903 | 
+prompt eval time =     162.57 ms /    73 tokens (    2.23 ms per token,   449.05 tokens per second)
+       eval time =    1264.39 ms /    24 tokens (   52.68 ms per token,    18.98 tokens per second)
+      total time =    1426.95 ms /    97 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6928 | processing task
+slot update_slots: id  0 | task 6928 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 72
+slot update_slots: id  0 | task 6928 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6928 | prompt processing progress, n_past = 72, n_tokens = 72, progress = 1.000000
+slot update_slots: id  0 | task 6928 | prompt done, n_past = 72, n_tokens = 72
+slot      release: id  0 | task 6928 | stop processing: n_past = 93, truncated = 0
+slot print_timing: id  0 | task 6928 | 
+prompt eval time =     167.71 ms /    72 tokens (    2.33 ms per token,   429.30 tokens per second)
+       eval time =    1161.24 ms /    22 tokens (   52.78 ms per token,    18.95 tokens per second)
+      total time =    1328.96 ms /    94 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 6951 | processing task
+slot update_slots: id  0 | task 6951 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 103
+slot update_slots: id  0 | task 6951 | kv cache rm [0, end)
+slot update_slots: id  0 | task 6951 | prompt processing progress, n_past = 103, n_tokens = 103, progress = 1.000000
+slot update_slots: id  0 | task 6951 | prompt done, n_past = 103, n_tokens = 103
+slot      release: id  0 | task 6951 | stop processing: n_past = 198, truncated = 0
+slot print_timing: id  0 | task 6951 | 
+prompt eval time =     190.38 ms /   103 tokens (    1.85 ms per token,   541.03 tokens per second)
+       eval time =    5393.04 ms /    96 tokens (   56.18 ms per token,    17.80 tokens per second)
+      total time =    5583.42 ms /   199 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7048 | processing task
+slot update_slots: id  0 | task 7048 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 84
+slot update_slots: id  0 | task 7048 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7048 | prompt processing progress, n_past = 84, n_tokens = 84, progress = 1.000000
+slot update_slots: id  0 | task 7048 | prompt done, n_past = 84, n_tokens = 84
+slot      release: id  0 | task 7048 | stop processing: n_past = 143, truncated = 0
+slot print_timing: id  0 | task 7048 | 
+prompt eval time =     189.41 ms /    84 tokens (    2.25 ms per token,   443.49 tokens per second)
+       eval time =    3142.57 ms /    60 tokens (   52.38 ms per token,    19.09 tokens per second)
+      total time =    3331.98 ms /   144 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7109 | processing task
+slot update_slots: id  0 | task 7109 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 76
+slot update_slots: id  0 | task 7109 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7109 | prompt processing progress, n_past = 76, n_tokens = 76, progress = 1.000000
+slot update_slots: id  0 | task 7109 | prompt done, n_past = 76, n_tokens = 76
+slot      release: id  0 | task 7109 | stop processing: n_past = 109, truncated = 0
+slot print_timing: id  0 | task 7109 | 
+prompt eval time =     185.98 ms /    76 tokens (    2.45 ms per token,   408.65 tokens per second)
+       eval time =    1739.05 ms /    34 tokens (   51.15 ms per token,    19.55 tokens per second)
+      total time =    1925.02 ms /   110 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7144 | processing task
+slot update_slots: id  0 | task 7144 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 95
+slot update_slots: id  0 | task 7144 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7144 | prompt processing progress, n_past = 95, n_tokens = 95, progress = 1.000000
+slot update_slots: id  0 | task 7144 | prompt done, n_past = 95, n_tokens = 95
+slot      release: id  0 | task 7144 | stop processing: n_past = 131, truncated = 0
+slot print_timing: id  0 | task 7144 | 
+prompt eval time =     186.17 ms /    95 tokens (    1.96 ms per token,   510.29 tokens per second)
+       eval time =    1906.39 ms /    37 tokens (   51.52 ms per token,    19.41 tokens per second)
+      total time =    2092.56 ms /   132 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7182 | processing task
+slot update_slots: id  0 | task 7182 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 81
+slot update_slots: id  0 | task 7182 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7182 | prompt processing progress, n_past = 81, n_tokens = 81, progress = 1.000000
+slot update_slots: id  0 | task 7182 | prompt done, n_past = 81, n_tokens = 81
+slot      release: id  0 | task 7182 | stop processing: n_past = 128, truncated = 0
+slot print_timing: id  0 | task 7182 | 
+prompt eval time =     178.50 ms /    81 tokens (    2.20 ms per token,   453.79 tokens per second)
+       eval time =    2458.84 ms /    48 tokens (   51.23 ms per token,    19.52 tokens per second)
+      total time =    2637.33 ms /   129 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7231 | processing task
+slot update_slots: id  0 | task 7231 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 82
+slot update_slots: id  0 | task 7231 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7231 | prompt processing progress, n_past = 82, n_tokens = 82, progress = 1.000000
+slot update_slots: id  0 | task 7231 | prompt done, n_past = 82, n_tokens = 82
+slot      release: id  0 | task 7231 | stop processing: n_past = 142, truncated = 0
+slot print_timing: id  0 | task 7231 | 
+prompt eval time =     173.90 ms /    82 tokens (    2.12 ms per token,   471.55 tokens per second)
+       eval time =    3263.21 ms /    61 tokens (   53.50 ms per token,    18.69 tokens per second)
+      total time =    3437.11 ms /   143 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7293 | processing task
+slot update_slots: id  0 | task 7293 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 76
+slot update_slots: id  0 | task 7293 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7293 | prompt processing progress, n_past = 76, n_tokens = 76, progress = 1.000000
+slot update_slots: id  0 | task 7293 | prompt done, n_past = 76, n_tokens = 76
+slot      release: id  0 | task 7293 | stop processing: n_past = 101, truncated = 0
+slot print_timing: id  0 | task 7293 | 
+prompt eval time =     176.25 ms /    76 tokens (    2.32 ms per token,   431.19 tokens per second)
+       eval time =    1362.08 ms /    26 tokens (   52.39 ms per token,    19.09 tokens per second)
+      total time =    1538.33 ms /   102 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7320 | processing task
+slot update_slots: id  0 | task 7320 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 90
+slot update_slots: id  0 | task 7320 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7320 | prompt processing progress, n_past = 90, n_tokens = 90, progress = 1.000000
+slot update_slots: id  0 | task 7320 | prompt done, n_past = 90, n_tokens = 90
+slot      release: id  0 | task 7320 | stop processing: n_past = 109, truncated = 0
+slot print_timing: id  0 | task 7320 | 
+prompt eval time =     189.87 ms /    90 tokens (    2.11 ms per token,   474.01 tokens per second)
+       eval time =    1061.11 ms /    20 tokens (   53.06 ms per token,    18.85 tokens per second)
+      total time =    1250.98 ms /   110 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7341 | processing task
+slot update_slots: id  0 | task 7341 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 72
+slot update_slots: id  0 | task 7341 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7341 | prompt processing progress, n_past = 72, n_tokens = 72, progress = 1.000000
+slot update_slots: id  0 | task 7341 | prompt done, n_past = 72, n_tokens = 72
+slot      release: id  0 | task 7341 | stop processing: n_past = 96, truncated = 0
+slot print_timing: id  0 | task 7341 | 
+prompt eval time =     169.12 ms /    72 tokens (    2.35 ms per token,   425.72 tokens per second)
+       eval time =    1334.33 ms /    25 tokens (   53.37 ms per token,    18.74 tokens per second)
+      total time =    1503.45 ms /    97 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7367 | processing task
+slot update_slots: id  0 | task 7367 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 69
+slot update_slots: id  0 | task 7367 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7367 | prompt processing progress, n_past = 69, n_tokens = 69, progress = 1.000000
+slot update_slots: id  0 | task 7367 | prompt done, n_past = 69, n_tokens = 69
+slot      release: id  0 | task 7367 | stop processing: n_past = 83, truncated = 0
+slot print_timing: id  0 | task 7367 | 
+prompt eval time =     164.05 ms /    69 tokens (    2.38 ms per token,   420.61 tokens per second)
+       eval time =     782.31 ms /    15 tokens (   52.15 ms per token,    19.17 tokens per second)
+      total time =     946.36 ms /    84 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7383 | processing task
+slot update_slots: id  0 | task 7383 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 80
+slot update_slots: id  0 | task 7383 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7383 | prompt processing progress, n_past = 80, n_tokens = 80, progress = 1.000000
+slot update_slots: id  0 | task 7383 | prompt done, n_past = 80, n_tokens = 80
+slot      release: id  0 | task 7383 | stop processing: n_past = 119, truncated = 0
+slot print_timing: id  0 | task 7383 | 
+prompt eval time =     170.22 ms /    80 tokens (    2.13 ms per token,   469.99 tokens per second)
+       eval time =    2166.60 ms /    40 tokens (   54.16 ms per token,    18.46 tokens per second)
+      total time =    2336.81 ms /   120 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7424 | processing task
+slot update_slots: id  0 | task 7424 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 91
+slot update_slots: id  0 | task 7424 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7424 | prompt processing progress, n_past = 91, n_tokens = 91, progress = 1.000000
+slot update_slots: id  0 | task 7424 | prompt done, n_past = 91, n_tokens = 91
+slot      release: id  0 | task 7424 | stop processing: n_past = 135, truncated = 0
+slot print_timing: id  0 | task 7424 | 
+prompt eval time =     192.98 ms /    91 tokens (    2.12 ms per token,   471.55 tokens per second)
+       eval time =    2437.66 ms /    45 tokens (   54.17 ms per token,    18.46 tokens per second)
+      total time =    2630.64 ms /   136 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7470 | processing task
+slot update_slots: id  0 | task 7470 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 110
+slot update_slots: id  0 | task 7470 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7470 | prompt processing progress, n_past = 110, n_tokens = 110, progress = 1.000000
+slot update_slots: id  0 | task 7470 | prompt done, n_past = 110, n_tokens = 110
+slot      release: id  0 | task 7470 | stop processing: n_past = 171, truncated = 0
+slot print_timing: id  0 | task 7470 | 
+prompt eval time =     215.04 ms /   110 tokens (    1.95 ms per token,   511.53 tokens per second)
+       eval time =    3390.30 ms /    62 tokens (   54.68 ms per token,    18.29 tokens per second)
+      total time =    3605.34 ms /   172 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7533 | processing task
+slot update_slots: id  0 | task 7533 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 90
+slot update_slots: id  0 | task 7533 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7533 | prompt processing progress, n_past = 90, n_tokens = 90, progress = 1.000000
+slot update_slots: id  0 | task 7533 | prompt done, n_past = 90, n_tokens = 90
+slot      release: id  0 | task 7533 | stop processing: n_past = 152, truncated = 0
+slot print_timing: id  0 | task 7533 | 
+prompt eval time =     186.43 ms /    90 tokens (    2.07 ms per token,   482.75 tokens per second)
+       eval time =    3433.94 ms /    63 tokens (   54.51 ms per token,    18.35 tokens per second)
+      total time =    3620.37 ms /   153 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 7597 | processing task
+slot update_slots: id  0 | task 7597 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 79
+slot update_slots: id  0 | task 7597 | kv cache rm [0, end)
+slot update_slots: id  0 | task 7597 | prompt processing progress, n_past = 79, n_tokens = 79, progress = 1.000000
+slot update_slots: id  0 | task 7597 | prompt done, n_past = 79, n_tokens = 79
+slot      release: id  0 | task 7597 | stop processing: n_past = 590, truncated = 0
+slot print_timing: id  0 | task 7597 | 
+prompt eval time =     180.20 ms /    79 tokens (    2.28 ms per token,   438.41 tokens per second)
+       eval time =   29816.37 ms /   512 tokens (   58.24 ms per token,    17.17 tokens per second)
+      total time =   29996.57 ms /   591 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8110 | processing task
+slot update_slots: id  0 | task 8110 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 83
+slot update_slots: id  0 | task 8110 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8110 | prompt processing progress, n_past = 83, n_tokens = 83, progress = 1.000000
+slot update_slots: id  0 | task 8110 | prompt done, n_past = 83, n_tokens = 83
+slot      release: id  0 | task 8110 | stop processing: n_past = 112, truncated = 0
+slot print_timing: id  0 | task 8110 | 
+prompt eval time =     158.00 ms /    83 tokens (    1.90 ms per token,   525.31 tokens per second)
+       eval time =    1624.45 ms /    30 tokens (   54.15 ms per token,    18.47 tokens per second)
+      total time =    1782.45 ms /   113 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8141 | processing task
+slot update_slots: id  0 | task 8141 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 78
+slot update_slots: id  0 | task 8141 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8141 | prompt processing progress, n_past = 78, n_tokens = 78, progress = 1.000000
+slot update_slots: id  0 | task 8141 | prompt done, n_past = 78, n_tokens = 78
+slot      release: id  0 | task 8141 | stop processing: n_past = 109, truncated = 0
+slot print_timing: id  0 | task 8141 | 
+prompt eval time =     184.35 ms /    78 tokens (    2.36 ms per token,   423.12 tokens per second)
+       eval time =    1743.19 ms /    32 tokens (   54.47 ms per token,    18.36 tokens per second)
+      total time =    1927.54 ms /   110 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8174 | processing task
+slot update_slots: id  0 | task 8174 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 88
+slot update_slots: id  0 | task 8174 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8174 | prompt processing progress, n_past = 88, n_tokens = 88, progress = 1.000000
+slot update_slots: id  0 | task 8174 | prompt done, n_past = 88, n_tokens = 88
+slot      release: id  0 | task 8174 | stop processing: n_past = 122, truncated = 0
+slot print_timing: id  0 | task 8174 | 
+prompt eval time =     185.01 ms /    88 tokens (    2.10 ms per token,   475.66 tokens per second)
+       eval time =    1928.22 ms /    35 tokens (   55.09 ms per token,    18.15 tokens per second)
+      total time =    2113.23 ms /   123 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8210 | processing task
+slot update_slots: id  0 | task 8210 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 90
+slot update_slots: id  0 | task 8210 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8210 | prompt processing progress, n_past = 90, n_tokens = 90, progress = 1.000000
+slot update_slots: id  0 | task 8210 | prompt done, n_past = 90, n_tokens = 90
+slot      release: id  0 | task 8210 | stop processing: n_past = 122, truncated = 0
+slot print_timing: id  0 | task 8210 | 
+prompt eval time =     190.47 ms /    90 tokens (    2.12 ms per token,   472.52 tokens per second)
+       eval time =    1815.37 ms /    33 tokens (   55.01 ms per token,    18.18 tokens per second)
+      total time =    2005.84 ms /   123 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8244 | processing task
+slot update_slots: id  0 | task 8244 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 95
+slot update_slots: id  0 | task 8244 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8244 | prompt processing progress, n_past = 95, n_tokens = 95, progress = 1.000000
+slot update_slots: id  0 | task 8244 | prompt done, n_past = 95, n_tokens = 95
+slot      release: id  0 | task 8244 | stop processing: n_past = 129, truncated = 0
+slot print_timing: id  0 | task 8244 | 
+prompt eval time =     209.42 ms /    95 tokens (    2.20 ms per token,   453.63 tokens per second)
+       eval time =    1881.99 ms /    35 tokens (   53.77 ms per token,    18.60 tokens per second)
+      total time =    2091.42 ms /   130 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8280 | processing task
+slot update_slots: id  0 | task 8280 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 92
+slot update_slots: id  0 | task 8280 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8280 | prompt processing progress, n_past = 92, n_tokens = 92, progress = 1.000000
+slot update_slots: id  0 | task 8280 | prompt done, n_past = 92, n_tokens = 92
+slot      release: id  0 | task 8280 | stop processing: n_past = 161, truncated = 0
+slot print_timing: id  0 | task 8280 | 
+prompt eval time =     210.38 ms /    92 tokens (    2.29 ms per token,   437.30 tokens per second)
+       eval time =    3714.89 ms /    70 tokens (   53.07 ms per token,    18.84 tokens per second)
+      total time =    3925.27 ms /   162 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8351 | processing task
+slot update_slots: id  0 | task 8351 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 87
+slot update_slots: id  0 | task 8351 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8351 | prompt processing progress, n_past = 87, n_tokens = 87, progress = 1.000000
+slot update_slots: id  0 | task 8351 | prompt done, n_past = 87, n_tokens = 87
+slot      release: id  0 | task 8351 | stop processing: n_past = 141, truncated = 0
+slot print_timing: id  0 | task 8351 | 
+prompt eval time =     200.47 ms /    87 tokens (    2.30 ms per token,   433.97 tokens per second)
+       eval time =    2909.70 ms /    55 tokens (   52.90 ms per token,    18.90 tokens per second)
+      total time =    3110.17 ms /   142 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8407 | processing task
+slot update_slots: id  0 | task 8407 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 95
+slot update_slots: id  0 | task 8407 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8407 | prompt processing progress, n_past = 95, n_tokens = 95, progress = 1.000000
+slot update_slots: id  0 | task 8407 | prompt done, n_past = 95, n_tokens = 95
+slot      release: id  0 | task 8407 | stop processing: n_past = 155, truncated = 0
+slot print_timing: id  0 | task 8407 | 
+prompt eval time =     197.96 ms /    95 tokens (    2.08 ms per token,   479.90 tokens per second)
+       eval time =    3232.55 ms /    61 tokens (   52.99 ms per token,    18.87 tokens per second)
+      total time =    3430.51 ms /   156 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8469 | processing task
+slot update_slots: id  0 | task 8469 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 73
+slot update_slots: id  0 | task 8469 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8469 | prompt processing progress, n_past = 73, n_tokens = 73, progress = 1.000000
+slot update_slots: id  0 | task 8469 | prompt done, n_past = 73, n_tokens = 73
+slot      release: id  0 | task 8469 | stop processing: n_past = 92, truncated = 0
+slot print_timing: id  0 | task 8469 | 
+prompt eval time =     173.85 ms /    73 tokens (    2.38 ms per token,   419.89 tokens per second)
+       eval time =    1021.06 ms /    20 tokens (   51.05 ms per token,    19.59 tokens per second)
+      total time =    1194.91 ms /    93 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8490 | processing task
+slot update_slots: id  0 | task 8490 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 78
+slot update_slots: id  0 | task 8490 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8490 | prompt processing progress, n_past = 78, n_tokens = 78, progress = 1.000000
+slot update_slots: id  0 | task 8490 | prompt done, n_past = 78, n_tokens = 78
+slot      release: id  0 | task 8490 | stop processing: n_past = 104, truncated = 0
+slot print_timing: id  0 | task 8490 | 
+prompt eval time =     182.31 ms /    78 tokens (    2.34 ms per token,   427.84 tokens per second)
+       eval time =    1395.06 ms /    27 tokens (   51.67 ms per token,    19.35 tokens per second)
+      total time =    1577.37 ms /   105 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8518 | processing task
+slot update_slots: id  0 | task 8518 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 84
+slot update_slots: id  0 | task 8518 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8518 | prompt processing progress, n_past = 84, n_tokens = 84, progress = 1.000000
+slot update_slots: id  0 | task 8518 | prompt done, n_past = 84, n_tokens = 84
+slot      release: id  0 | task 8518 | stop processing: n_past = 107, truncated = 0
+slot print_timing: id  0 | task 8518 | 
+prompt eval time =     179.94 ms /    84 tokens (    2.14 ms per token,   466.82 tokens per second)
+       eval time =    1229.30 ms /    24 tokens (   51.22 ms per token,    19.52 tokens per second)
+      total time =    1409.24 ms /   108 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8543 | processing task
+slot update_slots: id  0 | task 8543 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 92
+slot update_slots: id  0 | task 8543 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8543 | prompt processing progress, n_past = 92, n_tokens = 92, progress = 1.000000
+slot update_slots: id  0 | task 8543 | prompt done, n_past = 92, n_tokens = 92
+slot      release: id  0 | task 8543 | stop processing: n_past = 148, truncated = 0
+slot print_timing: id  0 | task 8543 | 
+prompt eval time =     196.85 ms /    92 tokens (    2.14 ms per token,   467.35 tokens per second)
+       eval time =    3030.11 ms /    57 tokens (   53.16 ms per token,    18.81 tokens per second)
+      total time =    3226.96 ms /   149 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8601 | processing task
+slot update_slots: id  0 | task 8601 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 78
+slot update_slots: id  0 | task 8601 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8601 | prompt processing progress, n_past = 78, n_tokens = 78, progress = 1.000000
+slot update_slots: id  0 | task 8601 | prompt done, n_past = 78, n_tokens = 78
+slot      release: id  0 | task 8601 | stop processing: n_past = 108, truncated = 0
+slot print_timing: id  0 | task 8601 | 
+prompt eval time =     177.52 ms /    78 tokens (    2.28 ms per token,   439.39 tokens per second)
+       eval time =    1602.81 ms /    31 tokens (   51.70 ms per token,    19.34 tokens per second)
+      total time =    1780.33 ms /   109 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 8633 | processing task
+slot update_slots: id  0 | task 8633 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 80
+slot update_slots: id  0 | task 8633 | kv cache rm [0, end)
+slot update_slots: id  0 | task 8633 | prompt processing progress, n_past = 80, n_tokens = 80, progress = 1.000000
+slot update_slots: id  0 | task 8633 | prompt done, n_past = 80, n_tokens = 80
+slot      release: id  0 | task 8633 | stop processing: n_past = 591, truncated = 0
+slot print_timing: id  0 | task 8633 | 
+prompt eval time =     169.03 ms /    80 tokens (    2.11 ms per token,   473.28 tokens per second)
+       eval time =   28334.63 ms /   512 tokens (   55.34 ms per token,    18.07 tokens per second)
+      total time =   28503.67 ms /   592 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9146 | processing task
+slot update_slots: id  0 | task 9146 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 77
+slot update_slots: id  0 | task 9146 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9146 | prompt processing progress, n_past = 77, n_tokens = 77, progress = 1.000000
+slot update_slots: id  0 | task 9146 | prompt done, n_past = 77, n_tokens = 77
+slot      release: id  0 | task 9146 | stop processing: n_past = 118, truncated = 0
+slot print_timing: id  0 | task 9146 | 
+prompt eval time =     177.41 ms /    77 tokens (    2.30 ms per token,   434.02 tokens per second)
+       eval time =    2158.04 ms /    42 tokens (   51.38 ms per token,    19.46 tokens per second)
+      total time =    2335.45 ms /   119 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9189 | processing task
+slot update_slots: id  0 | task 9189 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 81
+slot update_slots: id  0 | task 9189 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9189 | prompt processing progress, n_past = 81, n_tokens = 81, progress = 1.000000
+slot update_slots: id  0 | task 9189 | prompt done, n_past = 81, n_tokens = 81
+slot      release: id  0 | task 9189 | stop processing: n_past = 130, truncated = 0
+slot print_timing: id  0 | task 9189 | 
+prompt eval time =     178.10 ms /    81 tokens (    2.20 ms per token,   454.80 tokens per second)
+       eval time =    2653.08 ms /    50 tokens (   53.06 ms per token,    18.85 tokens per second)
+      total time =    2831.18 ms /   131 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9240 | processing task
+slot update_slots: id  0 | task 9240 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 84
+slot update_slots: id  0 | task 9240 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9240 | prompt processing progress, n_past = 84, n_tokens = 84, progress = 1.000000
+slot update_slots: id  0 | task 9240 | prompt done, n_past = 84, n_tokens = 84
+slot      release: id  0 | task 9240 | stop processing: n_past = 130, truncated = 0
+slot print_timing: id  0 | task 9240 | 
+prompt eval time =     173.56 ms /    84 tokens (    2.07 ms per token,   483.98 tokens per second)
+       eval time =    2424.35 ms /    47 tokens (   51.58 ms per token,    19.39 tokens per second)
+      total time =    2597.91 ms /   131 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9288 | processing task
+slot update_slots: id  0 | task 9288 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 82
+slot update_slots: id  0 | task 9288 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9288 | prompt processing progress, n_past = 82, n_tokens = 82, progress = 1.000000
+slot update_slots: id  0 | task 9288 | prompt done, n_past = 82, n_tokens = 82
+slot      release: id  0 | task 9288 | stop processing: n_past = 102, truncated = 0
+slot print_timing: id  0 | task 9288 | 
+prompt eval time =     170.16 ms /    82 tokens (    2.08 ms per token,   481.90 tokens per second)
+       eval time =    1089.44 ms /    21 tokens (   51.88 ms per token,    19.28 tokens per second)
+      total time =    1259.60 ms /   103 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9310 | processing task
+slot update_slots: id  0 | task 9310 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 90
+slot update_slots: id  0 | task 9310 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9310 | prompt processing progress, n_past = 90, n_tokens = 90, progress = 1.000000
+slot update_slots: id  0 | task 9310 | prompt done, n_past = 90, n_tokens = 90
+slot      release: id  0 | task 9310 | stop processing: n_past = 150, truncated = 0
+slot print_timing: id  0 | task 9310 | 
+prompt eval time =     190.13 ms /    90 tokens (    2.11 ms per token,   473.37 tokens per second)
+       eval time =    3209.39 ms /    61 tokens (   52.61 ms per token,    19.01 tokens per second)
+      total time =    3399.52 ms /   151 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9372 | processing task
+slot update_slots: id  0 | task 9372 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 84
+slot update_slots: id  0 | task 9372 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9372 | prompt processing progress, n_past = 84, n_tokens = 84, progress = 1.000000
+slot update_slots: id  0 | task 9372 | prompt done, n_past = 84, n_tokens = 84
+slot      release: id  0 | task 9372 | stop processing: n_past = 130, truncated = 0
+slot print_timing: id  0 | task 9372 | 
+prompt eval time =     181.43 ms /    84 tokens (    2.16 ms per token,   462.98 tokens per second)
+       eval time =    2447.47 ms /    47 tokens (   52.07 ms per token,    19.20 tokens per second)
+      total time =    2628.90 ms /   131 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9420 | processing task
+slot update_slots: id  0 | task 9420 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 74
+slot update_slots: id  0 | task 9420 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9420 | prompt processing progress, n_past = 74, n_tokens = 74, progress = 1.000000
+slot update_slots: id  0 | task 9420 | prompt done, n_past = 74, n_tokens = 74
+slot      release: id  0 | task 9420 | stop processing: n_past = 104, truncated = 0
+slot print_timing: id  0 | task 9420 | 
+prompt eval time =     161.27 ms /    74 tokens (    2.18 ms per token,   458.85 tokens per second)
+       eval time =    1589.07 ms /    31 tokens (   51.26 ms per token,    19.51 tokens per second)
+      total time =    1750.35 ms /   105 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9452 | processing task
+slot update_slots: id  0 | task 9452 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 94
+slot update_slots: id  0 | task 9452 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9452 | prompt processing progress, n_past = 94, n_tokens = 94, progress = 1.000000
+slot update_slots: id  0 | task 9452 | prompt done, n_past = 94, n_tokens = 94
+slot      release: id  0 | task 9452 | stop processing: n_past = 153, truncated = 0
+slot print_timing: id  0 | task 9452 | 
+prompt eval time =     184.29 ms /    94 tokens (    1.96 ms per token,   510.06 tokens per second)
+       eval time =    3149.67 ms /    60 tokens (   52.49 ms per token,    19.05 tokens per second)
+      total time =    3333.97 ms /   154 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9513 | processing task
+slot update_slots: id  0 | task 9513 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 102
+slot update_slots: id  0 | task 9513 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9513 | prompt processing progress, n_past = 102, n_tokens = 102, progress = 1.000000
+slot update_slots: id  0 | task 9513 | prompt done, n_past = 102, n_tokens = 102
+slot      release: id  0 | task 9513 | stop processing: n_past = 193, truncated = 0
+slot print_timing: id  0 | task 9513 | 
+prompt eval time =     205.63 ms /   102 tokens (    2.02 ms per token,   496.05 tokens per second)
+       eval time =    4850.21 ms /    92 tokens (   52.72 ms per token,    18.97 tokens per second)
+      total time =    5055.84 ms /   194 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9606 | processing task
+slot update_slots: id  0 | task 9606 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 95
+slot update_slots: id  0 | task 9606 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9606 | prompt processing progress, n_past = 95, n_tokens = 95, progress = 1.000000
+slot update_slots: id  0 | task 9606 | prompt done, n_past = 95, n_tokens = 95
+slot      release: id  0 | task 9606 | stop processing: n_past = 138, truncated = 0
+slot print_timing: id  0 | task 9606 | 
+prompt eval time =     187.53 ms /    95 tokens (    1.97 ms per token,   506.57 tokens per second)
+       eval time =    2280.56 ms /    44 tokens (   51.83 ms per token,    19.29 tokens per second)
+      total time =    2468.09 ms /   139 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9651 | processing task
+slot update_slots: id  0 | task 9651 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 96
+slot update_slots: id  0 | task 9651 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9651 | prompt processing progress, n_past = 96, n_tokens = 96, progress = 1.000000
+slot update_slots: id  0 | task 9651 | prompt done, n_past = 96, n_tokens = 96
+slot      release: id  0 | task 9651 | stop processing: n_past = 126, truncated = 0
+slot print_timing: id  0 | task 9651 | 
+prompt eval time =     190.59 ms /    96 tokens (    1.99 ms per token,   503.71 tokens per second)
+       eval time =    1589.85 ms /    31 tokens (   51.29 ms per token,    19.50 tokens per second)
+      total time =    1780.43 ms /   127 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200
+srv  log_server_r: request: POST /tokenize 127.0.0.1 200
+slot launch_slot_: id  0 | task 9683 | processing task
+slot update_slots: id  0 | task 9683 | new prompt, n_ctx_slot = 4096, n_keep = 0, n_prompt_tokens = 85
+slot update_slots: id  0 | task 9683 | kv cache rm [0, end)
+slot update_slots: id  0 | task 9683 | prompt processing progress, n_past = 85, n_tokens = 85, progress = 1.000000
+slot update_slots: id  0 | task 9683 | prompt done, n_past = 85, n_tokens = 85
+slot      release: id  0 | task 9683 | stop processing: n_past = 115, truncated = 0
+slot print_timing: id  0 | task 9683 | 
+prompt eval time =     175.41 ms /    85 tokens (    2.06 ms per token,   484.58 tokens per second)
+       eval time =    1606.70 ms /    31 tokens (   51.83 ms per token,    19.29 tokens per second)
+      total time =    1782.11 ms /   116 tokens
+srv  update_slots: all slots are idle
+srv  log_server_r: request: POST /completion 127.0.0.1 200

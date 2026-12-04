@@ -2,18 +2,22 @@
 
 Resultados das 18 execuções completas (gerações entre 5 e 6 de novembro de 2026) e das 12 análises estatísticas (8 de novembro de 2026).
 
-Esta pasta é preenchida a partir dos pacotes `resultados_completos.zip` e `analise_20261108_152452.zip`:
+As pastas `execucoes/` e `logs_gerais/` foram extraídas de `resultados_completos.zip` com:
 
 ```powershell
-python scripts/organizar_resultados.py resultados_completos.zip analise_20261108_152452.zip
+python scripts/organizar_resultados.py resultados_completos.zip
 ```
+
+**Sobre `analises/`:** as 12 análises estatísticas foram **regeneradas** a partir das avaliações em `execucoes/` com `executar.py compare` (métricas `bert_f1`, `sentence_bleu` e `sentence_chrf`), usando o mesmo código (os hashes de `slm/` conferem com os registrados em cada `metadata.json`). Só o campo `environment` de cada `analysis.json` muda (Linux, Python 3.12), e os caminhos foram deixados relativos à raiz do repositório. O `resumo_geral.csv` foi montado a partir dos 18 `summary.json` e usa **ponto** como separador decimal.
+
+`pilotos/` traz os testes de 20 frases e os pilotos de 100 frases da entrega inicial (26/10), com a mesma estrutura.
 
 ## Estrutura
 
 ```
 resultados/
 ├── analises/                      # conteúdo de analise_20261108_152452.zip
-│   ├── resumo_geral.csv           # 1 linha por configuração (18); separador decimal = vírgula
+│   ├── resumo_geral.csv           # 1 linha por configuração (18)
 │   ├── quantizacao/<conjunto>_<modelo>/   # FP16 x Q8_0 x Q4_K_M (6 análises)
 │   └── tamanho/<conjunto>_<precisão>/     # 135M x 360M x 1,7B (6 análises)
 │       ├── configurations.csv
@@ -30,7 +34,8 @@ resultados/
 │       ├── sentence_metrics.csv   # BLEU, chrF e BERTScore por frase
 │       ├── summary.json / summary.csv
 │       └── evaluation.json        # assinaturas das métricas
-└── logs_gerais/                   # logs de execução, retomada e erros
+├── logs_gerais/                   # logs de execução, retomada e erros (*_erro.txt em UTF-16)
+└── pilotos/                       # testes de 20 frases e pilotos de 100 frases
 ```
 
 O cache do BERTScore não está incluído (pode ser recalculado com `executar.py evaluate`). Os registros brutos por frase (`records/`) só entram com `--com-records`; `translations.csv` já contém a saída bruta de cada frase.

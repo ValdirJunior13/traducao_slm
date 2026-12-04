@@ -1,0 +1,25 @@
+{
+  "server_command": [
+    "C:\\pesquisa\\traducao_slm\\vendor\\llama.cpp\\build\\bin\\Release\\llama-server.exe",
+    "-m",
+    "C:\\pesquisa\\traducao_slm\\models\\1.7B\\FP16.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8099",
+    "-c",
+    "4096",
+    "-ngl",
+    "99",
+    "-t",
+    "6",
+    "-np",
+    "1",
+    "--no-context-shift"
+  ],
+  "peak_server_rss_bytes": 3500707840,
+  "peak_system_used_bytes": 20541808640,
+  "vram": "Medir no Gerenciador de Tarefas; RSS não é VRAM.",
+  "load_seconds": 3.043196699989494,
+  "session_seconds": 1330.146918399987
+}

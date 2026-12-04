@@ -1,0 +1,42 @@
+{
+  "factor": "quantization",
+  "metrics": [
+    "bert_f1",
+    "sentence_bleu",
+    "sentence_chrf"
+  ],
+  "alpha": 0.05,
+  "evaluations": [
+    "resultados/execucoes/opus_135M_FP16/evaluations/68be03aff13b",
+    "resultados/execucoes/opus_135M_Q8_0/evaluations/68be03aff13b",
+    "resultados/execucoes/opus_135M_Q4_K_M/evaluations/68be03aff13b"
+  ],
+  "holm_family": "Todos os pares dentro de cada métrica e desta chamada/dataset; métricas distintas não corrigidas conjuntamente.",
+  "primary_metric": "bert_f1; BLEU/chrF por frase são análises secundárias exploratórias.",
+  "effect": "rank-biserial pareado e diferença de vitórias; NÃO equivalem ao Cliff delta não definido do artigo.",
+  "ties": "Diferenças arredondadas a 12 casas; zeros excluídos de Wilcoxon e rank-biserial; ranks médios.",
+  "n": 2000,
+  "environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "sacrebleu": "2.5.1",
+      "langdetect": "1.0.9",
+      "matplotlib": "3.11.2",
+      "requests": "2.34.2",
+      "psutil": "7.2.2"
+    },
+    "code_sha256": {
+      "statistics.py": "f3ec89b48ea6dced5efb81b34559b460a81ec1ed56a50ad3c7e7a09a3572f137",
+      "core.py": "e582159ee5dc62831e05fdd5ec3e573dbaf6bc8931e0f1247002b4d593e3a3a3",
+      "evaluate.py": "7dafdfe315c3197cfeb5a68a383d8251731d88eed4f8bb4a2c8bdb8f3400bbd6",
+      "prepare.py": "78051ba5dc9903b156859a2bcf1a7df8a86d7ab0634c623ec12b43ce94ee9921",
+      "generate.py": "004b79b3c23b0a79b55767855ee2cd5385faea29209535aff291a339a9e501b0"
+    }
+  },
+  "pilot_warning": false
+}

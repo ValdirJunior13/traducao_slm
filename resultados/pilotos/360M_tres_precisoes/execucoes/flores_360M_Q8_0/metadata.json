@@ -1,0 +1,223 @@
+{
+  "data": {
+    "dataset": "flores",
+    "total": 1012,
+    "n_selected": 20,
+    "seed": 42,
+    "selection": "sha256(dataset,seed,line_number) ascending",
+    "source_sha256": "612e9fbe87997617c0fa8fa8929654a4f49b728d96738112c2b86ef6a1d78d88",
+    "reference_sha256": "1a04351c9b8c99a1808bb5da9051c06ffd1d65a5fe7236e40a80568abdbc67e7",
+    "selection_sha256": "d3e35304ed7bc40678e1adeabfea2e69ea8f6653d5b7064e27f0adc6c4141cdf",
+    "ids": [
+      "flores:00180",
+      "flores:00875",
+      "flores:00559",
+      "flores:00908",
+      "flores:00883",
+      "flores:00903",
+      "flores:00816",
+      "flores:00117",
+      "flores:00379",
+      "flores:00657",
+      "flores:00741",
+      "flores:00870",
+      "flores:00271",
+      "flores:00744",
+      "flores:00054",
+      "flores:00685",
+      "flores:00109",
+      "flores:00080",
+      "flores:00431",
+      "flores:00736"
+    ],
+    "empty_lines": 0,
+    "duplicate_pairs": 0,
+    "semantic_alignment": "Não verificável automaticamente; correspondência por linha preservada."
+  },
+  "model": "360M",
+  "quantization": "Q8_0",
+  "model_manifest": {
+    "identity": {
+      "origin": {
+        "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+        "model": "360M",
+        "parameters_nominal": 360000000
+      },
+      "llama_commit": "4762ad7316dcdec20016ab5985fb46a27902204d",
+      "converter_sha256": "c98d43105e5c699049828f81385dd89b0368aa99f382e8c6e5726460f94b633d",
+      "quantizer_sha256": "140c88509cd70096d51bf504e4713f3b8d8491ba8e324786875b9cd845c4efc6",
+      "source_files": {
+        "config.json": "224f72354f10d617a359cc82ad15a3c96e866b9b2ffadb81997eeea9e88e22ee",
+        "generation_config.json": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+        "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+        "model.safetensors": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+        "README.md": "6b88794416ac9da8f254ebb0bec228967a2bdd0badf9a2853863928b25facd95",
+        "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+        "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+      },
+      "conversion_packages": [
+        "certifi==2026.7.22",
+        "charset-normalizer==3.5.2",
+        "colorama==0.4.6",
+        "filelock==3.32.3",
+        "fsspec==2026.7.0",
+        "gguf==0.19.0",
+        "huggingface-hub==0.30.2",
+        "idna==3.20",
+        "Jinja2==3.1.6",
+        "MarkupSafe==3.0.3",
+        "mpmath==1.3.0",
+        "networkx==3.6.1",
+        "numpy==1.26.4",
+        "packaging==26.3",
+        "protobuf==4.25.6",
+        "PyYAML==6.0.3",
+        "regex==2026.9.29",
+        "requests==2.34.2",
+        "safetensors==0.8.0",
+        "sentencepiece==0.2.0",
+        "sympy==1.14.0",
+        "tokenizers==0.21.4",
+        "torch==2.2.2+cpu",
+        "tqdm==4.70.1",
+        "transformers==4.51.3",
+        "typing_extensions==4.16.0",
+        "urllib3==2.8.0"
+      ]
+    },
+    "commands": [
+      [
+        ".venv-convert/Scripts/python.exe",
+        "C:\\pesquisa\\traducao_slm\\vendor\\llama.cpp\\convert_hf_to_gguf.py",
+        "models\\360M\\hf",
+        "--outfile",
+        "models\\360M\\FP16.partial.gguf",
+        "--outtype",
+        "f16"
+      ],
+      [
+        "C:\\pesquisa\\traducao_slm\\vendor\\llama.cpp\\build\\bin\\Release\\llama-quantize.exe",
+        "models\\360M\\FP16.gguf",
+        "models\\360M\\Q8_0.partial.gguf",
+        "Q8_0"
+      ],
+      [
+        "C:\\pesquisa\\traducao_slm\\vendor\\llama.cpp\\build\\bin\\Release\\llama-quantize.exe",
+        "models\\360M\\FP16.gguf",
+        "models\\360M\\Q4_K_M.partial.gguf",
+        "Q4_K_M"
+      ]
+    ],
+    "tensor_inspections": {
+      "FP16": {
+        "general_file_type": 1,
+        "tensor_types": {
+          "F16": 225,
+          "F32": 65
+        },
+        "tensor_count": 290
+      },
+      "Q8_0": {
+        "general_file_type": 7,
+        "tensor_types": {
+          "F32": 65,
+          "Q8_0": 225
+        },
+        "tensor_count": 290
+      },
+      "Q4_K_M": {
+        "general_file_type": 15,
+        "tensor_types": {
+          "F32": 65,
+          "Q8_0": 17,
+          "Q5_0": 176,
+          "Q6_K": 16,
+          "Q4_K": 16
+        },
+        "tensor_count": 290
+      }
+    },
+    "gguf": {
+      "FP16": {
+        "file": "FP16.gguf",
+        "sha256": "489bec22279b42bad53e9ad4e2845b4af14a6463dd7451c1e48bdc0ddb2019d2",
+        "bytes": 725554080
+      },
+      "Q8_0": {
+        "file": "Q8_0.gguf",
+        "sha256": "707dabd5f9e874dc60adea1d4b5488af46288aa44100a852ed79a91347939ec4",
+        "bytes": 386405280
+      },
+      "Q4_K_M": {
+        "file": "Q4_K_M.gguf",
+        "sha256": "6bdc6f5941e2368465fd1817ec08aff07a289a2f2af55d661b60a5374b4a0d9c",
+        "bytes": 270590880
+      }
+    }
+  },
+  "chat_template": "{% for message in messages %}{% if loop.first and messages[0]['role'] != 'system' %}{{ '<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n' }}{% endif %}{{'<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>' + '\n'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% endif %}",
+  "prompt": "Translate the following text from English to Portuguese.\n\nReturn ONLY the translated text with no explanations.\n\nText: {text}\n\nTranslation:",
+  "postprocessing": "str.strip somente; raw_output preservado",
+  "settings": {
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": 1.0,
+    "min_p": 0.0,
+    "typical_p": 1.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0,
+    "frequency_penalty": 0.0,
+    "seed": 42,
+    "n_predict": 512,
+    "cache_prompt": false,
+    "stream": false,
+    "stop": [
+      "<|im_end|>"
+    ]
+  },
+  "engine": {
+    "binary_files": {
+      "ggml-base.dll": "29c45d1693d2a6a4d0170d795919a94a3ceb6bce2414fe1b7c9a33f8fa497a75",
+      "ggml-cpu.dll": "c760ab3253ad8edcbb3044753362f38ee399cb3cc290605782647c107141adf0",
+      "ggml-vulkan.dll": "3eaf90bdaec50e5f6f099b58a186b3a6c66aab54b8061851c644b4c4bf003281",
+      "ggml.dll": "ae7939a411dbf4d2975d1306d62f5c0b5cca20f364b3bb3f0b37804a0c8cec61",
+      "llama-server.exe": "e63bc6d2d8fcf8fe4e78d48d019e74a47e18b9b35c904903250c32e0cd0643ea",
+      "llama.dll": "37c6462d9bd6259af62ed779fa7bad7e15821dffd7b159cc14ed884686d71755",
+      "mtmd.dll": "ae089d4ecdbfa8cadbb976277dfe61343114d189802cfdb7da98b3d3aa986cd8"
+    },
+    "version": "ggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = AMD Radeon RX 6600 (AMD proprietary driver) | uma: 0 | fp16: 1 | bf16: 0 | warp size: 32 | shared memory: 32768 | int dot: 1 | matrix cores: none\nversion: 6000 (4762ad731)\nbuilt with MSVC 19.44.35224.0 for x64\n",
+    "context": 4096,
+    "threads": 6,
+    "gpu_layers": 99
+  },
+  "environment": {
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.2",
+      "pandas": "2.2.3",
+      "sacrebleu": "2.5.1",
+      "bert-score": "0.3.13",
+      "torch": "2.6.0+cpu",
+      "transformers": "4.51.3",
+      "huggingface-hub": "0.30.2",
+      "langdetect": "1.0.9",
+      "matplotlib": "3.10.1",
+      "requests": "2.32.3",
+      "psutil": "7.0.0"
+    },
+    "code_sha256": {
+      "core.py": "e582159ee5dc62831e05fdd5ec3e573dbaf6bc8931e0f1247002b4d593e3a3a3",
+      "evaluate.py": "7dafdfe315c3197cfeb5a68a383d8251731d88eed4f8bb4a2c8bdb8f3400bbd6",
+      "generate.py": "004b79b3c23b0a79b55767855ee2cd5385faea29209535aff291a339a9e501b0",
+      "prepare.py": "78051ba5dc9903b156859a2bcf1a7df8a86d7ab0634c623ec12b43ce94ee9921",
+      "statistics.py": "f3ec89b48ea6dced5efb81b34559b460a81ec1ed56a50ad3c7e7a09a3572f137"
+    }
+  },
+  "fingerprint": "63c5901095cf581f64f9c7b9a96493f14a226bd45bd036ec8bfefac017bc5d06"
+}

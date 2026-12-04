@@ -1,0 +1,20 @@
+{
+  "dataset": "opus",
+  "model": "135M",
+  "quantization": "Q4_K_M",
+  "n": 2000,
+  "bleu_corpus": 0.1890610869984555,
+  "chrf_corpus": 7.340059112194251,
+  "bert_f1_mean": 0.5159226154516146,
+  "bert_mode": "raw",
+  "mean_generation_seconds": 0.6747264756999212,
+  "estimated_full_generation_seconds": 1349.4529513998423,
+  "evaluation_this_call_seconds": 1581.8947017000028,
+  "empty_count": 0,
+  "truncated_count": 713,
+  "suspect_language_count": 831,
+  "extra_explanation_count": 375,
+  "bert_truncated_count": 49,
+  "evaluation_signature": "68be03aff13b8b408bb7b25d83595cc1f8de9dfcdf4a332c66747f3d2086f28a",
+  "run_fingerprint": "a56609b2ac7a55ed3575e4038aad096d6b4db68b68a1000d66d41c452a133d6d"
+}
