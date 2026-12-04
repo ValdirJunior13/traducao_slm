@@ -9,7 +9,6 @@
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{amsmath}
-\usepackage[hidelinks]{hyperref}
 
 \sloppy
 \renewcommand{\topfraction}{0.9}
@@ -23,10 +22,11 @@
 
 \author{Valdir Zacarias, Alysson Costa, Mateus Chagas}
 
-\address{Unidade Acadêmica de Belo Jardim -- Universidade Federal Rural de Pernambuco (UFRPE)\\
-  Belo Jardim -- PE -- Brasil
+\address{Unidade Acadêmica de Belo Jardim\\
+  Universidade Federal Rural de Pernambuco (UFRPE) -- Belo Jardim -- PE -- Brasil
+  % PREENCHER: descomente a linha abaixo com os e-mails dos autores
+  % \email{\{valdir,alysson,mateus\}@ufrpe.br}
 }
-% \email{...}  % preencher com os e-mails dos autores
 
 \newcommand{\nc}{\textit{n.c.}}
 
@@ -35,11 +35,11 @@
 \maketitle
 
 \begin{abstract}
-We present a partial, adapted replication of Tamiosso, Nunes and Balreira (PROPOR 2026), who evaluated small language models (SLMs) for English-to-Portuguese translation under different scales and quantization levels. We reproduce the SmolLM2 subset of the original study (135M, 360M and 1.7B parameters) in FP16, Q8\_0 and Q4\_K\_M on FLORES-101 (1,012 pairs) and OPUS-100 (2,000 pairs), running inference locally with llama.cpp, for 18 configurations and 27,108 translations. As in the original paper, 8-bit quantization caused no significant loss while 4-bit quantization degraded the 360M and 1.7B models, and the 135M model failed to follow the instruction. Our SmolLM2 family averages are close to the original for chrF on FLORES (25.5 vs.\ 24.2) and higher elsewhere. We extend the study with an analysis of failure modes, throughput and the actual tensor composition of the quantized files.
+We partially replicate Tamiosso, Nunes and Balreira (PROPOR 2026) on small language models (SLMs) for English--Portuguese translation. We evaluate SmolLM2 (135M, 360M and 1.7B) in FP16, Q8\_0 and Q4\_K\_M on FLORES-101 and OPUS-100: 18 configurations and 27,108 translations. As in the original paper, 8-bit quantization caused no significant loss, 4-bit quantization degraded the 360M and 1.7B models, and the 135M model failed to follow the instruction. Family averages are close to the original for chrF on FLORES (25.5 vs.\ 24.2) and higher elsewhere. We extend the study with failure modes, throughput and the actual composition of the quantized files.
 \end{abstract}
 
 \begin{resumo}
-Apresentamos uma replicação parcial e adaptada do trabalho de Tamiosso, Nunes e Balreira (PROPOR 2026), que avaliou modelos de linguagem pequenos (SLMs) na tradução do inglês para o português em diferentes escalas e níveis de quantização. Reproduzimos o subconjunto SmolLM2 do estudo original (135M, 360M e 1,7B de parâmetros) em FP16, Q8\_0 e Q4\_K\_M, no FLORES-101 (1.012 pares) e no OPUS-100 (2.000 pares), com inferência local no llama.cpp, num total de 18 configurações e 27.108 traduções. Assim como no artigo original, a quantização de 8 bits não trouxe perda significativa, a de 4 bits degradou os modelos de 360M e 1,7B, e o modelo de 135M não seguiu a instrução. As médias da família SmolLM2 ficaram próximas das originais no chrF do FLORES (25,5 contra 24,2) e acima delas nos demais casos. Estendemos o estudo com uma análise dos modos de falha, da vazão e da composição real dos arquivos quantizados.
+Replicamos parcialmente o trabalho de Tamiosso, Nunes e Balreira (PROPOR 2026) sobre modelos de linguagem pequenos (SLMs) na tradução inglês--português. Avaliamos o SmolLM2 (135M, 360M e 1,7B) em FP16, Q8\_0 e Q4\_K\_M no FLORES-101 e no OPUS-100: 18 configurações e 27.108 traduções. Como no artigo original, 8 bits não trouxeram perda significativa, 4 bits degradaram os modelos de 360M e 1,7B, e o de 135M não seguiu a instrução. As médias da família ficaram próximas no chrF do FLORES (25,5 contra 24,2) e acima nos demais casos. Estendemos o estudo com os modos de falha, a vazão e a composição real dos arquivos quantizados.
 \end{resumo}
 
 % =====================================================================
