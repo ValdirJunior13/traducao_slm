@@ -7,9 +7,9 @@
   ],
   "alpha": 0.05,
   "evaluations": [
-    "resultados/execucoes/flores_135M_FP16/evaluations/68be03aff13b",
-    "resultados/execucoes/flores_360M_FP16/evaluations/68be03aff13b",
-    "resultados/execucoes/flores_1.7B_FP16/evaluations/68be03aff13b"
+    "C:\\pesquisa\\traducao_slm\\outputs\\completo\\flores_135M_FP16\\evaluations\\68be03aff13b",
+    "C:\\pesquisa\\traducao_slm\\outputs\\completo\\flores_360M_FP16\\evaluations\\68be03aff13b",
+    "C:\\pesquisa\\traducao_slm\\outputs\\completo\\flores_1.7B_FP16\\evaluations\\68be03aff13b"
   ],
   "holm_family": "Todos os pares dentro de cada métrica e desta chamada/dataset; métricas distintas não corrigidas conjuntamente.",
   "primary_metric": "bert_f1; BLEU/chrF por frase são análises secundárias exploratórias.",
@@ -17,25 +17,29 @@
   "ties": "Diferenças arredondadas a 12 casas; zeros excluídos de Wilcoxon e rank-biserial; ranks médios.",
   "n": 1012,
   "environment": {
-    "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
-    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
-    "processor": "x86_64",
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
     "packages": {
-      "numpy": "2.5.3",
-      "scipy": "1.18.1",
-      "pandas": "3.0.5",
+      "numpy": "1.26.4",
+      "scipy": "1.15.2",
+      "pandas": "2.2.3",
       "sacrebleu": "2.5.1",
+      "bert-score": "0.3.13",
+      "torch": "2.6.0+cpu",
+      "transformers": "4.51.3",
+      "huggingface-hub": "0.30.2",
       "langdetect": "1.0.9",
-      "matplotlib": "3.11.2",
-      "requests": "2.34.2",
-      "psutil": "7.2.2"
+      "matplotlib": "3.10.1",
+      "requests": "2.32.3",
+      "psutil": "7.0.0"
     },
     "code_sha256": {
-      "statistics.py": "f3ec89b48ea6dced5efb81b34559b460a81ec1ed56a50ad3c7e7a09a3572f137",
       "core.py": "e582159ee5dc62831e05fdd5ec3e573dbaf6bc8931e0f1247002b4d593e3a3a3",
       "evaluate.py": "7dafdfe315c3197cfeb5a68a383d8251731d88eed4f8bb4a2c8bdb8f3400bbd6",
+      "generate.py": "004b79b3c23b0a79b55767855ee2cd5385faea29209535aff291a339a9e501b0",
       "prepare.py": "78051ba5dc9903b156859a2bcf1a7df8a86d7ab0634c623ec12b43ce94ee9921",
-      "generate.py": "004b79b3c23b0a79b55767855ee2cd5385faea29209535aff291a339a9e501b0"
+      "statistics.py": "f3ec89b48ea6dced5efb81b34559b460a81ec1ed56a50ad3c7e7a09a3572f137"
     }
   },
   "pilot_warning": false

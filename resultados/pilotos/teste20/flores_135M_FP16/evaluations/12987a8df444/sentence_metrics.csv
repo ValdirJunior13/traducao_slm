@@ -1,0 +1,465 @@
+﻿sentence_id,source,reference,translation,sentence_bleu,sentence_chrf,empty,truncated,suspect_language,extra_explanation
+flores:00180,"It was the final match for the All Blacks, who had already won the trophy two weeks ago.","Foi a última partida do All Blacks, que já havia ganho o troféu duas semanas atrás.","Ao ocorrer o final match de uma escolha de obrinha, que o segundo ocorrerá sempre.
+
+Explanation: The text is in Portuguese, and the translation is in the form of a sentence. The phrase ""It was the final match for the All Blacks"" is translated to ""Ao ocorrer o final match de uma escolha de obrinha"" in Portuguese. The phrase ""it was the final match"" is translated to ""ao ocorrer o final match"" in the same language.",1.2851989647050064,17.73783633008465,False,False,True,True
+flores:00875,"Severe weather can occur anywhere in the world, and there are different types of it, which can depend on geography, topography, and atmospheric conditions.","O mau tempo pode ocorrer em qualquer parte do mundo e engloba diferentes tipos, que variam de acordo com a localização geográfica, topografia e condições meteorológicas.","Ao transclara o text como:
+
+Ao transclara o text como:
+
+Sé o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:
+
+Ao transclara o text como:",0.0,6.010246534255505,False,True,False,False
+flores:00559,"Although wagonways merely consisted of parallel planks of wood, they allowed horses pulling them to achieve greater speeds and pull larger loads than on the slightly more rough roads of the day.","Embora os vagões consistissem apenas em pranchas paralelas de madeira, isto permitia que os cavalos os puxassem para atingir velocidades maiores e carregar cargas maiores nas estradas um pouco mais acidentadas.","Ao traduzir o text como este, você pode ver que o texto contém uma própria forma de tradução, como o texto contém uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tradução que é uma forma de tra",0.1538200355952744,8.129442628558024,False,True,False,False
+flores:00908,"The mountains of the Peninsula here merge into the plateau, then re-emerge to form the 360 km chain of the Ellsworth Mountains, bisected by the Minnesota Glacier.","As montanhas da Península aqui se fundem no planalto, depois reemergem para formar a cadeia de 360 km das montanhas Ellsworth, cortada pela geleira de Minnesota.","Ao traduzir o text como este:
+
+Também pode ser traduzido como:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+Ao traduzir o text como este:
+
+A",0.0,7.0306369207269235,False,True,False,False
+flores:00883,"Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.","Livros e revistas que tratam de sobrevivência na selva são comuns, mas publicações sobre zonas de guerra são raras.","Ao transclara o text como:
+
+Ao transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text como:
+
+Books and magazines dealing with wilderness survival are common, but publications dealing with war zones are few.
+
+Em este caso, você pode transclara o text com",0.1137889397424443,6.558078680007147,False,True,True,False
+flores:00903,The scenes are displayed on the pyramids and the different pyramids are lit up.,As cenas são exibidas nas pirâmides e diferentes pirâmides ficam iluminadas.,"Ao desenhar o text como esse texto está disponível em uma linguagem de texto.
+
+Para ver o text como está disponível, você precisará ver o texto como esse texto está disponível.",1.0885011049519644,15.548372591492384,False,False,False,False
+flores:00816,"Cancellation policies vary, but as of late March most coronavirus-based cancellation policies don't extend to July 2020, when the Olympics had been scheduled.","As políticas de cancelamento variam, mas no final de março a maioria das políticas de cancelamento por causa do coronavírus não se estenderam até julho de 2020, quando as Olimpíadas foram agendadas.",Ao ver o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto como o texto com,0.0,3.104300597126301,False,True,False,False
+flores:00117,Plans for vaccines to be delivered to the historically most affected areas this year were delayed due to lack of funds and low prioritisation relative to other diseases.,Os planos para as vacinas que seriam dadas às áreas historicamente mais afetadas nesse ano tiveram um atraso por causa da falta de fundos e da baixa priorização em relação a outras doenças.,"Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateuir o text como:
+
+Ao translateu",0.0,7.51133019046391,False,True,False,False
+flores:00379,"Plants make oxygen which humans breathe, and they take in carbon-dioxide which humans exhale (that is, breathe out).","As plantas produzem o oxigênio que os humanos respiram e absorvem dióxido de carbono que os humanos exalam (isto é, expiram)","Para ver o texto que estou desenvolvendo, você precisou verificar se o texto estou desenvolvido como uma texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisou verificar se o texto estou desenvolvido como uma texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisou verificar se o texto estou desenvolvendo como uma texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisou verificar se o texto estou desenvolvendo como uma texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisou verificar se o texto estou desenvolvendo como uma texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisou verificar se o texto estou desenvolvendo como uma texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisou verificar se o texto estou desenvolvendo como uma texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisou verificar se o texto estou desenvolvendo como uma texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisou verificar se o texto estou desenvolvendo como uma texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisou verificar se o texto estou desenvolvendo como uma texto que estou desenvolvendo.
+
+Para",0.21786750905938776,7.244531638680532,False,True,False,False
+flores:00657,These theories look at what it is about certain people that make them want the things that they do and what things in their environment will make them do or not do certain things.,Essas teorias analisam o que há em certas pessoas que as faz querer o que elas fazem e quais coisas em seu ambiente farão com que elas façam ou não determinadas coisas.,"Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto como:
+
+""Ao transclara o texto",0.16520717674742422,6.881182242370003,False,True,False,False
+flores:00741,"Shared taxis are a quick and comfortable means to travel to nearby places, such as Paro (Nu 150) and Punakha (Nu 200).","Os táxis compartilhados são um meio rápido e confortável de viajar para lugares próximos, como Paro (Nu 150) e Punakha (Nu 200).","Ao translateu o text como:
+
+""Ao translateu o text como: Paro (Nu 150) e Punakha (Nu 200).""
+
+Para ver o text como: Paro (Nu 150) e Punakha (Nu 200), você pode ver o text como: Paro (Nu 150) e Punakha (Nu 200).""",17.665303425342234,31.604802587782068,False,False,False,False
+flores:00870,"You may also wish to consult the advice of governments other than your own, but their advice is designed for their citizens.","Também é recomendável que você consulte outros governos além do seu, mas o aconselhamento deles é feito para os respectivos cidadãos.",Apre com o idioma de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de uma versão de,0.11535260777350456,5.230583907658732,False,True,False,False
+flores:00271,Edgar Veguilla received arm and jaw wounds while Kristoffer Schneider was left requiring reconstructive surgery for his face.,"Edgar Veguilla foi ferido no braço e na mandíbula, enquanto Kristoffer Schneider precisou de cirurgia reconstrutiva em seu rosto.","Alem não pode ser explicado, pois não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode ser explicado, porque não pode",0.12740766131954823,5.156953247407349,False,True,False,False
+flores:00744,"The vertical clearance under the bridge is 15 meters. Construction was completed in August 2011, it didn't open to traffic until March 2017.",A folga vertical sob a ponte é de 15 metros. A construção foi concluída em agosto de 2011 e não abriu para o trânsito até março de 2017.,Ao ver o texto como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhad como o texto que estou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desenhashou desen,0.19163137252401893,3.9663188769084488,False,True,False,False
+flores:00054,The Report is highly critical of almost every aspect of the present policy of the Executive towards Iraq and it urges an immediate change of direction.,O relatório criticou bastante quase todos os aspectos da atual política do Executivo em relação ao Iraque e insiste em uma mudança imediata de direção.,"Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:
+
+""Ao traduzir o text como este, você pode ver o texto como:",0.0,7.385019024476295,False,True,False,False
+flores:00685,"Technology offers the solution with virtual field trips. Students can look at museum artifacts, visit an aquarium, or admire beautiful art while sitting with their class.","A tecnologia oferece a solução com aulas de campo virtuais. Da sala de aula, os alunos podem ver peças de museus, visitar um aquário ou admirar belas obras de arte.","Aprovidamente, ao verificar o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema de trabalho é utilizado para o que o seu sistema",0.17771071098105395,8.043546358475808,False,True,False,False
+flores:00109,"Dr. Malar Balasubramanian, 29, was found in Blue Ash, Ohio, a suburb approximately 15 miles north of Cincinnati lying on the ground beside the road in a T-shirt and underwear in an apparently heavily medicated state.","O Dr. Malar Balasubramanian, 29, foi achado em Blue Ash, Ohio, um subúrbio com aproximadamente 15 milhas do norte de Cincinnati, caído no chão do lado da estrada usando uma camiseta e roupa íntima em um estado aparentemente sob medicado forte.","Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser explicado, pois não pode ser explicado, como o texto está traduzido como ""Alem não pode ser expl",0.196174464291457,10.702178353009389,False,True,False,False
+flores:00080,"Bush spokesman Gordon Johndroe called North Korea's pledge ""a major step towards the goal of achieving the verifiable denuclearization of the Korean peninsula.""","Gordon Johndroe, o porta-voz de Bush, classificou a promessa da Coreia do Norte como ""um importante passo em direção ao objetivo de alcançar a desnuclearização verificável da península coreana.""","Bush spokesman Gordon Johndroe, como um text, calloui o verificação de ""verificação de denuclearizacao"" do pouco que o Korean pode ter ao verificar o verificação de ""verificação de denuclearizacao"".",5.707316594345165,33.034394862179646,False,False,False,False
+flores:00431,"For example, the most common still image photography format in the world is 35mm, which was the dominant film size at the close of the analog film era.","Como exemplo, a forma de fotografia de imagem estática mais comum no planeta é a de 35 mm, que era o tamanho de filme que mais tinha em circulação no fim da era do filme analógico.","For example, the most common still image photography format in the world is 35mm, which was the dominant film size at the close of the analog film era.",1.3103408021894376,23.82728943773469,False,False,True,False
+flores:00736,"The Sundarbans cover an area of 3,850 km², of which about one-third is covered in water/marsh areas.","O Sundarbans cobre uma extensão de 3.850 km², sendo que um terço dele está coberto por áreas de água/pântano.","Ao ver o texto como o texto que estou desenvolvendo.
+
+Para ver o texto como o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você precisará ver o texto que estou desenvolvendo.
+
+Para ver o texto que estou desenvolvendo, você",0.19187932987815376,6.416289217032999,False,True,False,False

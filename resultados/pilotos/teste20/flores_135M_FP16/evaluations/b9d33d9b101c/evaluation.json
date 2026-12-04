@@ -1,6 +1,6 @@
 {
-  "signature": "68be03aff13b8b408bb7b25d83595cc1f8de9dfcdf4a332c66747f3d2086f28a",
-  "input_sha256": "bdd233d72fe7f1653c9b12c85cfb9e233396425a8423df91ff151e69154e0ad4",
+  "signature": "b9d33d9b101cbd98302079ba4654c6a8882069e626b28b0a297910c69773dcc7",
+  "input_sha256": "a3141eac5c4f76471d11f2ee07928fde157cf8e1de08be9ec167670532453e20",
   "bleu": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.5.1",
   "sentence_bleu_effective_order": true,
   "chrf": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.5.1",
@@ -25,7 +25,7 @@
     },
     "code_sha256": {
       "core.py": "e582159ee5dc62831e05fdd5ec3e573dbaf6bc8931e0f1247002b4d593e3a3a3",
-      "evaluate.py": "7dafdfe315c3197cfeb5a68a383d8251731d88eed4f8bb4a2c8bdb8f3400bbd6",
+      "evaluate.py": "8d0fee5ad86b1f908d15000a46a4cbea62499ae8c0922d015c274c9176ff46ab",
       "generate.py": "004b79b3c23b0a79b55767855ee2cd5385faea29209535aff291a339a9e501b0",
       "prepare.py": "78051ba5dc9903b156859a2bcf1a7df8a86d7ab0634c623ec12b43ce94ee9921",
       "statistics.py": "f3ec89b48ea6dced5efb81b34559b460a81ec1ed56a50ad3c7e7a09a3572f137"
@@ -41,7 +41,5 @@
   "bert_batch_size": 4,
   "bert_threads": 6,
   "allow_bert_truncation": true,
-  "bert_max_length": 512,
-  "bert_truncation_side": "right",
   "bert_hash": "C:\\Users\\Valdir Junior\\.cache\\huggingface\\hub\\models--neuralmind--bert-large-portuguese-cased\\snapshots\\aa302f6ea73b759f7df9cad58bd272127b67ec28_L24_no-idf_version=0.3.12(hug_trans=4.51.3)"
 }

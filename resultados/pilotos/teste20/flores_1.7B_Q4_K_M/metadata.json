@@ -34,25 +34,25 @@
     "duplicate_pairs": 0,
     "semantic_alignment": "Não verificável automaticamente; correspondência por linha preservada."
   },
-  "model": "360M",
-  "quantization": "FP16",
+  "model": "1.7B",
+  "quantization": "Q4_K_M",
   "model_manifest": {
     "identity": {
       "origin": {
-        "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
-        "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
-        "model": "360M",
-        "parameters_nominal": 360000000
+        "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "model": "1.7B",
+        "parameters_nominal": 1700000000
       },
       "llama_commit": "4762ad7316dcdec20016ab5985fb46a27902204d",
       "converter_sha256": "c98d43105e5c699049828f81385dd89b0368aa99f382e8c6e5726460f94b633d",
       "quantizer_sha256": "140c88509cd70096d51bf504e4713f3b8d8491ba8e324786875b9cd845c4efc6",
       "source_files": {
-        "config.json": "224f72354f10d617a359cc82ad15a3c96e866b9b2ffadb81997eeea9e88e22ee",
+        "config.json": "994f50b16abb4ae00880baefe03c10260b5bd608d2bf586f7056ca05a534feea",
         "generation_config.json": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
         "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
-        "model.safetensors": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
-        "README.md": "6b88794416ac9da8f254ebb0bec228967a2bdd0badf9a2853863928b25facd95",
+        "model.safetensors": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8",
+        "README.md": "b00c0570dbc43674a0028d088fc72f40d83eea90f47cd987706ca2f95ed114c0",
         "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
         "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
         "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
@@ -92,22 +92,22 @@
       [
         ".venv-convert/Scripts/python.exe",
         "C:\\pesquisa\\traducao_slm\\vendor\\llama.cpp\\convert_hf_to_gguf.py",
-        "models\\360M\\hf",
+        "models\\1.7B\\hf",
         "--outfile",
-        "models\\360M\\FP16.partial.gguf",
+        "models\\1.7B\\FP16.partial.gguf",
         "--outtype",
         "f16"
       ],
       [
         "C:\\pesquisa\\traducao_slm\\vendor\\llama.cpp\\build\\bin\\Release\\llama-quantize.exe",
-        "models\\360M\\FP16.gguf",
-        "models\\360M\\Q8_0.partial.gguf",
+        "models\\1.7B\\FP16.gguf",
+        "models\\1.7B\\Q8_0.partial.gguf",
         "Q8_0"
       ],
       [
         "C:\\pesquisa\\traducao_slm\\vendor\\llama.cpp\\build\\bin\\Release\\llama-quantize.exe",
-        "models\\360M\\FP16.gguf",
-        "models\\360M\\Q4_K_M.partial.gguf",
+        "models\\1.7B\\FP16.gguf",
+        "models\\1.7B\\Q4_K_M.partial.gguf",
         "Q4_K_M"
       ]
     ],
@@ -115,46 +115,44 @@
       "FP16": {
         "general_file_type": 1,
         "tensor_types": {
-          "F16": 225,
-          "F32": 65
+          "F16": 169,
+          "F32": 49
         },
-        "tensor_count": 290
+        "tensor_count": 218
       },
       "Q8_0": {
         "general_file_type": 7,
         "tensor_types": {
-          "F32": 65,
-          "Q8_0": 225
+          "F32": 49,
+          "Q8_0": 169
         },
-        "tensor_count": 290
+        "tensor_count": 218
       },
       "Q4_K_M": {
         "general_file_type": 15,
         "tensor_types": {
-          "F32": 65,
-          "Q8_0": 17,
-          "Q5_0": 176,
-          "Q6_K": 16,
-          "Q4_K": 16
+          "F32": 49,
+          "Q6_K": 25,
+          "Q4_K": 144
         },
-        "tensor_count": 290
+        "tensor_count": 218
       }
     },
     "gguf": {
       "FP16": {
         "file": "FP16.gguf",
-        "sha256": "489bec22279b42bad53e9ad4e2845b4af14a6463dd7451c1e48bdc0ddb2019d2",
-        "bytes": 725554080
+        "sha256": "b4d09d43cc541ba8f1005d1d4ab7632b603d865fbe588a22ba82fc3cf6016d59",
+        "bytes": 3424736192
       },
       "Q8_0": {
         "file": "Q8_0.gguf",
-        "sha256": "707dabd5f9e874dc60adea1d4b5488af46288aa44100a852ed79a91347939ec4",
-        "bytes": 386405280
+        "sha256": "ff182c34d2472461535b549877420fd1d3da43313a9642944eb72b70e6338dcc",
+        "bytes": 1820414912
       },
       "Q4_K_M": {
         "file": "Q4_K_M.gguf",
-        "sha256": "6bdc6f5941e2368465fd1817ec08aff07a289a2f2af55d661b60a5374b4a0d9c",
-        "bytes": 270590880
+        "sha256": "6bc2af4a6b2f54a0445f60d780749ad43163b1f6ae069826532d9e2b3a4af100",
+        "bytes": 1055609792
       }
     }
   },
@@ -219,5 +217,5 @@
       "statistics.py": "f3ec89b48ea6dced5efb81b34559b460a81ec1ed56a50ad3c7e7a09a3572f137"
     }
   },
-  "fingerprint": "3f203d4d92a44b349125e1a9cac411d75bccf3f892b6a620d936fcbcca506f80"
+  "fingerprint": "8edf9f65ab18eca3518877aa39594efaf91d98e92f96f91b81a60ff4a6af3ca6"
 }

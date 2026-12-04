@@ -8,16 +8,16 @@ As pastas `execucoes/` e `logs_gerais/` foram extraídas de `resultados_completo
 python scripts/organizar_resultados.py resultados_completos.zip
 ```
 
-**Sobre `analises/`:** as 12 análises estatísticas foram **regeneradas** a partir das avaliações em `execucoes/` com `executar.py compare` (métricas `bert_f1`, `sentence_bleu` e `sentence_chrf`), usando o mesmo código (os hashes de `slm/` conferem com os registrados em cada `metadata.json`). Só o campo `environment` de cada `analysis.json` muda (Linux, Python 3.12), e os caminhos foram deixados relativos à raiz do repositório. O `resumo_geral.csv` foi montado a partir dos 18 `summary.json` e usa **ponto** como separador decimal.
+`analises/` é o conteúdo original de `analise_20261108_152452.zip` (12 análises e `resumo_geral.csv`, gerados em 8/11/2026). Os caminhos dentro de cada `analysis.json` são os da máquina onde as análises rodaram (`C:\pesquisa\traducao_slm\outputs\completo\...`), que correspondem a `resultados/execucoes/...` aqui. Para conferir, as 12 análises foram executadas de novo com `executar.py compare` sobre as avaliações de `execucoes/`, e os resultados foram idênticos (vitórias, diferenças e tamanhos de efeito iguais; p-valores iguais até a 15ª casa).
 
-`pilotos/` traz os testes de 20 frases e os pilotos de 100 frases da entrega inicial (26/10), com a mesma estrutura.
+`pilotos/` traz os testes de 20 frases (`teste20/`) e os pilotos de 100 frases (`piloto100/`) da entrega inicial (26/10), com a mesma estrutura de `execucoes/`.
 
 ## Estrutura
 
 ```
 resultados/
 ├── analises/                      # conteúdo de analise_20261108_152452.zip
-│   ├── resumo_geral.csv           # 1 linha por configuração (18)
+│   ├── resumo_geral.csv           # 1 linha por configuração (18); separador decimal = vírgula
 │   ├── quantizacao/<conjunto>_<modelo>/   # FP16 x Q8_0 x Q4_K_M (6 análises)
 │   └── tamanho/<conjunto>_<precisão>/     # 135M x 360M x 1,7B (6 análises)
 │       ├── configurations.csv
