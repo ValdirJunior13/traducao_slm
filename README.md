@@ -84,7 +84,7 @@ python executar.py compare --factor quantization --evaluations <aval_FP16> <aval
 Os arquivos de teste não estão versionados. O script `scripts/baixar_dados.py` baixa os pacotes oficiais:
 
 - FLORES-101: <https://dl.fbaipublicfiles.com/flores101/dataset/flores101_dataset.tar.gz> (CC BY-SA 4.0), arquivos `devtest/eng.devtest` e `devtest/por.devtest`;
-- OPUS-100: <https://object.pouta.csc.fi/OPUS-100/v1.0/opus-100-corpus-en-pt-v1.0.tar.gz>, arquivos `opus.en-pt-test.en` e `opus.en-pt-test.pt`.
+- OPUS-100: <https://object.pouta.csc.fi/OPUS-100/v1.0/opus-100-corpus-en-pt-v1.0.tar.gz> (sem licença explícita declarada; cite Zhang et al., 2020, e o projeto OPUS), arquivos `opus.en-pt-test.en` e `opus.en-pt-test.pt`.
 
 O script compara os hashes com os de `audit/datasets.json`, que são os dos arquivos usados nos experimentos.
 
