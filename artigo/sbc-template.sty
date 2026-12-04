@@ -1,0 +1,50 @@
+% ---------------------------------------------------------------------------
+% sbc-template.sty -- RECONSTRUÇÃO para compilar fora do Overleaf.
+% Segue as especificações do modelo de artigos da SBC (A4; margens 3,5 cm
+% em cima, 2,5 cm embaixo e 3 cm nas laterais; Times 12 pt; título 16 pt
+% em negrito; seções 13 pt; resumo/abstract em itálico com recuo de 0,8 cm;
+% parágrafos com recuo de 1,27 cm e 6 pt de espaço depois).
+% ANTES DE ENTREGAR: substitua este arquivo pelo sbc-template.sty oficial da
+% pasta template-latex enviada pelo professor (os comandos são os mesmos).
+% ---------------------------------------------------------------------------
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sbc-template}[reconstrucao]
+\RequirePackage{times}
+\RequirePackage[a4paper,top=3.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\RequirePackage{caption}
+\captionsetup{font={small,bf},labelsep=period,skip=6pt}
+
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+
+\def\@address{}\def\@email{}
+\newcommand{\address}[1]{\gdef\@address{#1}}
+\newcommand{\email}[1]{\gdef\@email{#1}}
+
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\fontsize{16}{20}\selectfont\bfseries \@title\par}
+    \vspace{12pt}
+    {\bfseries \@author\par}
+    \vspace{12pt}
+    {\@address\par}
+    \ifx\@email\@empty\else{\vspace{2pt}\small\ttfamily \@email\par}\fi
+  \end{center}
+  \vspace{6pt}}
+
+\renewenvironment{abstract}%
+  {\list{}{\leftmargin=0.8cm\rightmargin=0.8cm}\item\relax\itshape
+   \textbf{\textit{Abstract.}}\ }{\endlist}
+\newenvironment{resumo}%
+  {\list{}{\leftmargin=0.8cm\rightmargin=0.8cm}\item\relax\itshape
+   \textbf{\textit{Resumo.}}\ }{\endlist}
+
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+  {-12pt}{6pt}{\fontsize{13}{15}\selectfont\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
+  {-12pt}{6pt}{\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0pt}%
+  {-12pt}{6pt}{\normalsize\bfseries}}
+
+\renewcommand{\refname}{Referências}

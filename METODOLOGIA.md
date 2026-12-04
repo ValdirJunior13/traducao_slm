@@ -1,6 +1,6 @@
 # Protocolo, diferenças e fontes
 
-Referência principal: Tamiosso, Nunes e Balreira, **Evaluating Small Language Models for English-to-Portuguese Translation: Impact of Model Scale and Quantization**, PROPOR 2026, pp. 943–952. PDF anexado pelo usuário e lido antes da escolha do escopo.
+Referência principal: Tamiosso, Nunes e Balreira, **Evaluating Small Language Models for English-to-Portuguese Translation: Impact of Model Scale and Quantization**, PROPOR 2026, pp. 943–952. <https://aclanthology.org/2026.propor-1.94/>. Este documento foi escrito antes da execução e registra as decisões de protocolo; os resultados estão em `resultados/` e no artigo (`artigo/`).
 
 ## 1. Artigo versus replicação
 
@@ -132,7 +132,7 @@ Não preencher resultados sem executar. Médias por família do artigo combinam 
 
 ## 8. Fontes oficiais verificadas
 
-- Artigo anexado, seções 3–6, Tabelas 1–3, seção 7.1 e limitações.
+- Artigo original, seções 3–6, Tabelas 1–3, seção 7.1 e limitações.
 - https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
 - https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct
 - https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct

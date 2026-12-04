@@ -1,0 +1,326 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\sloppy
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\title{SLMs na Tradução Inglês--Português:\\ Uma Replicação sobre Escala e Quantização}
+
+\author{Valdir Zacarias, Alysson Costa, Mateus Chagas}
+
+\address{Unidade Acadêmica de Belo Jardim -- Universidade Federal Rural de Pernambuco (UFRPE)\\
+  Belo Jardim -- PE -- Brasil
+}
+% \email{...}  % preencher com os e-mails dos autores
+
+\newcommand{\nc}{\textit{n.c.}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a partial, adapted replication of Tamiosso, Nunes and Balreira (PROPOR 2026), who evaluated small language models (SLMs) for English-to-Portuguese translation under different scales and quantization levels. We reproduce the SmolLM2 subset of the original study (135M, 360M and 1.7B parameters) in FP16, Q8\_0 and Q4\_K\_M on FLORES-101 (1,012 pairs) and OPUS-100 (2,000 pairs), running inference locally with llama.cpp, for 18 configurations and 27,108 translations. As in the original paper, 8-bit quantization caused no significant loss while 4-bit quantization degraded the 360M and 1.7B models, and the 135M model failed to follow the instruction. Our SmolLM2 family averages are close to the original for chrF on FLORES (25.5 vs.\ 24.2) and higher elsewhere. We extend the study with an analysis of failure modes, throughput and the actual tensor composition of the quantized files.
+\end{abstract}
+
+\begin{resumo}
+Apresentamos uma replicação parcial e adaptada do trabalho de Tamiosso, Nunes e Balreira (PROPOR 2026), que avaliou modelos de linguagem pequenos (SLMs) na tradução do inglês para o português em diferentes escalas e níveis de quantização. Reproduzimos o subconjunto SmolLM2 do estudo original (135M, 360M e 1,7B de parâmetros) em FP16, Q8\_0 e Q4\_K\_M, no FLORES-101 (1.012 pares) e no OPUS-100 (2.000 pares), com inferência local no llama.cpp, num total de 18 configurações e 27.108 traduções. Assim como no artigo original, a quantização de 8 bits não trouxe perda significativa, a de 4 bits degradou os modelos de 360M e 1,7B, e o modelo de 135M não seguiu a instrução. As médias da família SmolLM2 ficaram próximas das originais no chrF do FLORES (25,5 contra 24,2) e acima delas nos demais casos. Estendemos o estudo com uma análise dos modos de falha, da vazão e da composição real dos arquivos quantizados.
+\end{resumo}
+
+% =====================================================================
+\section{Introdução}
+
+Modelos de linguagem grandes traduzem entre muitos idiomas apenas seguindo um \textit{prompt}~\cite{hendy2023gpt,zhu2024multilingual}, mas seu custo limita o uso em computadores pessoais e instituições com pouca infraestrutura. Duas estratégias reduzem esse custo: usar modelos pequenos (\textit{small language models}, SLMs) e quantizar os pesos, guardando-os com menos bits~\cite{dettmers2022int8,frantar2023gptq}.
+
+Tamiosso, Nunes e Balreira~\cite{tamiosso2026}, aqui citados como ``artigo original'', avaliaram sistematicamente essas duas estratégias na tradução do inglês para o português. Eles compararam dezenas de modelos, de 135 milhões a 20 bilhões de parâmetros, em três precisões (FP16, Q8\_0 e Q4\_K\_M), no FLORES-101 e no OPUS-100. Concluíram que a quantização de 8 bits preserva a qualidade, que a de 4 bits afeta sobretudo os modelos de menor capacidade e que o tamanho do modelo, considerado entre famílias diferentes, se correlaciona apenas fracamente com a qualidade.
+
+O objetivo deste trabalho é replicar esses experimentos. Como não temos hardware para executar os modelos maiores do estudo, adaptamos a replicação ao subconjunto da família SmolLM2~\cite{allal2025smollm2}, que o artigo original também avaliou e que cobre os três tamanhos e as três precisões. Mantivemos os conjuntos de dados, o \textit{prompt}, as métricas e os testes estatísticos. As contribuições são:
+\begin{itemize}
+  \item a replicação do subconjunto SmolLM2 (18 configurações, 27.108 traduções), com protocolo verificado por \textit{hashes};
+  \item a comparação dos resultados com os do artigo original e a discussão das diferenças;
+  \item uma extensão com análise dos modos de falha, medição de vazão e memória e inspeção da composição real dos arquivos Q4\_K\_M;
+  \item um repositório público com código, dados e resultados: \url{https://github.com/ValdirJunior13/traducao_slm}.
+\end{itemize}
+
+% =====================================================================
+\section{Trabalhos relacionados}
+
+\textbf{LLMs para tradução.} Hendy et al.~\cite{hendy2023gpt} mostraram que modelos GPT são competitivos em pares de idiomas com muitos recursos, mas perdem qualidade em pares com poucos recursos. Zhu et al.~\cite{zhu2024multilingual} avaliaram LLMs em mais de cem direções de tradução e observaram que o desempenho depende muito do idioma e dos exemplos do \textit{prompt}. Esses estudos, porém, concentram-se em modelos de bilhões de parâmetros.
+
+\textbf{Português.} Para o par inglês--português, Lopes et al.~\cite{lopes2020lite} mostraram que é possível treinar tradutores próximos do estado da arte com hardware modesto. Entre os modelos voltados ao português estão o BERTimbau~\cite{souza2020bertimbau}, codificador que usamos no BERTScore, e os modelos generativos Sabiá~\cite{pires2023sabia}. O artigo original~\cite{tamiosso2026} preenche a lacuna de uma avaliação sistemática de SLMs, com várias escalas e níveis de quantização, especificamente para tradução para o português.
+
+\textbf{Quantização.} O LLM.int8()~\cite{dettmers2022int8} mostrou que 8 bits preservam a qualidade de modelos grandes. O GPTQ~\cite{frantar2023gptq} levou a precisão a 3--4 bits com perdas pequenas. Marchisio et al.~\cite{marchisio2024quant} observaram que as avaliações automáticas subestimam o prejuízo da quantização em idiomas que não são o inglês, o que motiva avaliar a quantização na tradução para o português.
+
+\textbf{Avaliação.} BLEU~\cite{papineni2002bleu} e chrF~\cite{popovic2015chrf} medem sobreposição de \textit{n}-gramas de palavras e de caracteres; o sacreBLEU~\cite{post2018sacrebleu} padroniza seu cálculo. O BERTScore~\cite{zhang2020bertscore} compara representações contextuais. Kocmi et al.~\cite{kocmi2021ship} mostraram que métricas baseadas em representações tendem a concordar mais com avaliações humanas que o BLEU, o que justifica tomar o BERTScore como métrica primária.
+
+% =====================================================================
+\section{Fundamentação}
+
+\subsection{Modelos de linguagem pequenos}
+Os SmolLM2~\cite{allal2025smollm2} são modelos \textit{Transformer} apenas decodificadores~\cite{vaswani2017attention}, com 135M, 360M e 1,7B de parâmetros, treinados principalmente em inglês. Usamos as versões \textit{Instruct}, ajustadas para seguir instruções. Os três diferem também no volume de pré-treinamento (cerca de 2, 4 e 11 trilhões de \textit{tokens}, segundo os \textit{model cards}), e por isso a comparação entre tamanhos não isola o efeito do número de parâmetros. A tradução é feita sem exemplos (\textit{zero-shot}): o modelo recebe uma instrução e a frase em inglês e gera a tradução.
+
+\subsection{Quantização no formato GGUF}
+O llama.cpp~\cite{gerganov2023llamacpp} executa modelos no formato GGUF. No \textbf{FP16}, cada peso ocupa 16 bits. No \textbf{Q8\_0}, os pesos são divididos em blocos de 32 valores, cada um guardado em 8 bits com um fator de escala por bloco. Os \textbf{k-quants} agrupam os blocos em superblocos de 256 pesos com escalas também quantizadas. O \textbf{Q4\_K\_M} é uma receita mista: a maior parte dos tensores fica em 4 bits (Q4\_K) e alguns tensores sensíveis ficam em 6 bits (Q6\_K). Quando a dimensão de um tensor não é múltipla de 256, o quantizador recorre a outros formatos, como o Q5\_0, o que se mostrou relevante nos modelos menores (Seção~\ref{sec:eficiencia}).
+
+\subsection{Métricas}
+O \textbf{BLEU}~\cite{papineni2002bleu} é a média geométrica das precisões de \textit{n}-gramas de palavras (de 1 a 4) com penalidade de brevidade, calculada sobre o corpus. O \textbf{chrF}~\cite{popovic2015chrf} é uma medida F com $\beta=2$ sobre \textit{n}-gramas de caracteres e é mais tolerante a variações morfológicas, comuns no português. O \textbf{BERTScore}~\cite{zhang2020bertscore} alinha cada \textit{token} da hipótese ao \textit{token} mais similar da referência, pela similaridade de cosseno entre representações contextuais, e combina precisão e cobertura em um F1. A versão reescalada subtrai um valor de base, estimado em textos não relacionados, para espalhar a escala.
+
+\subsection{Testes estatísticos}
+As amostras são pareadas por frase. O teste de \textbf{Friedman}~\cite{friedman1937} verifica se há diferença entre três ou mais condições. Se houver, o teste de \textbf{Wilcoxon} pareado~\cite{wilcoxon1945} compara as condições duas a duas, e a correção de \textbf{Holm}~\cite{holm1979} controla o erro em múltiplas comparações. Com milhares de pares, o tamanho de efeito é mais informativo que o p-valor. O artigo original usa o $\delta$ de Cliff~\cite{cliff1993}; nós usamos a correlação \textit{rank-biserial} pareada~\cite{kerby2014}, $r_{rb}=(W^+-W^-)/(W^++W^-)$, em que $W^+$ e $W^-$ são as somas dos postos das diferenças positivas e negativas, e também a diferença de vitórias, $(\text{vitórias}-\text{derrotas})/N$.
+
+% =====================================================================
+\section{Metodologia experimental}
+
+\subsection{Conjuntos de dados}
+\textbf{FLORES-101}~\cite{goyal2022flores}: conjunto multilíngue de frases da Wikinotícias, Wikijúnior e Wikiviagens, traduzidas por profissionais (licença CC BY-SA 4.0). Usamos a partição \textit{devtest} inglês--português, com 1.012 pares e nenhum duplicado. \textbf{OPUS-100}~\cite{zhang2020opus}: corpus derivado da coleção OPUS; no par inglês--português, é formado principalmente por legendas, com frases curtas. Usamos o conjunto de teste público, com 2.000 pares (7 duplicados, mantidos). Como a tarefa é \textit{zero-shot}, não usamos treino nem validação.
+
+\subsection{Pré-processamento}
+As frases de origem não passam por nenhum tratamento além da remoção do separador de linha. Cada frase é inserida no \textit{prompt} do artigo original, copiado literalmente (``Translate the following text from English to Portuguese. Return ONLY the translated text with no explanations. Text: \{text\} Translation:''), e formatada pelo \textit{template} de \textit{chat} de cada modelo. Na saída, removemos apenas os espaços das extremidades; a saída bruta é guardada. Nenhuma frase é descartada.
+
+\subsection{Modelos, hiperparâmetros e avaliação}
+A Tabela~\ref{tab:config} resume a configuração. Os modelos Q8\_0 e Q4\_K\_M foram derivados do mesmo arquivo FP16 de cada tamanho. A decodificação é gulosa e determinística, de modo que repetir a execução com outra semente não mudaria as saídas; por isso fizemos uma única execução por configuração, em vez de reportar média e desvio padrão de várias sementes. A avaliação segue o protocolo \textit{holdout} do artigo original: cada configuração é avaliada em todo o conjunto de teste.
+
+\begin{table}[!tbp]
+\centering
+\caption{Configuração experimental.}
+\label{tab:config}
+\small
+\begin{tabular}{@{}p{2.9cm}p{11.2cm}@{}}
+\toprule
+Item & Configuração \\
+\midrule
+Modelos & SmolLM2-135M, 360M e 1.7B \textit{Instruct}, revisões \texttt{12fd25f}, \texttt{a10cc15} e \texttt{31b70e2} \\
+Precisões & FP16; Q8\_0 e Q4\_K\_M gerados com \texttt{llama-quantize} a partir do FP16 \\
+Inferência & llama.cpp \texttt{b6000} (\texttt{4762ad7}), Vulkan, 99 camadas na GPU, contexto 4.096, 6 \textit{threads} \\
+Decodificação & gulosa (temperatura 0, top-k 1, semente 42), sem penalidades, até 512 \textit{tokens} \\
+BLEU e chrF & de corpus, sacreBLEU 2.5.1 (BLEU: \texttt{13a}; chrF: ordem 6, $\beta=2$) \\
+BERTScore & F1 com \texttt{neuralmind/bert-large-portuguese-cased} (rev.\ \texttt{aa302f6}), camada 24, sem IDF, sem reescala, truncamento em 512 \textit{tokens} \\
+Estatística & Friedman; Wilcoxon pareado com Holm ($\alpha=0{,}05$); \textit{rank-biserial} e diferença de vitórias. Métrica primária: BERTScore F1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ambiente computacional}
+Todas as execuções usaram um computador com Windows 10, processador Ryzen 5 5500, 32 GB de RAM e placa Radeon RX 6600 de 8 GB, com Python 3.11, PyTorch 2.6.0 (CPU, só para o BERTScore), bert-score 0.3.13 e transformers 4.51.3. Não houve treinamento. A geração das 18 configurações levou cerca de 7,2 horas, e o BERTScore, calculado em CPU, de poucos minutos a 17 minutos por configuração. Quatro interrupções (sessões do terminal e bloqueios de arquivo do Windows) foram retomadas sem perda de dados.
+
+\subsection{Diferenças em relação ao artigo original}
+A Tabela~\ref{tab:diferencas} lista as adaptações e seu efeito sobre a comparação. As duas mais importantes são o OPUS-100 e o BERTScore. O artigo original diz ter amostrado 9.271 pares do conjunto de teste, mas o teste público do par inglês--português tem 2.000; como não encontramos o procedimento, usamos os 2.000 pares sem completar o conjunto artificialmente. O artigo também reporta o BERTScore reescalado, mas não informa a camada nem o valor de base, e a biblioteca \texttt{bert-score} não traz valor de base para o BERTimbau Large. Por isso usamos o BERTScore sem reescala, que não é comparável numericamente ao do artigo.
+
+\begin{table}[!tbp]
+\centering
+\caption{Diferenças em relação ao artigo original e seu impacto.}
+\label{tab:diferencas}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{7.3cm}@{}}
+\toprule
+Aspecto & Artigo original & Replicação e impacto \\
+\midrule
+Modelos & várias famílias, de 135M a 20B & Só SmolLM2 (135M, 360M, 1,7B), por limite de hardware (8 GB de VRAM). Comparamos com a linha SmolLM2 do artigo. \\
+OPUS-100 & 9.271 pares & 2.000 pares (teste público). Valores do OPUS não são diretamente equivalentes. \\
+BERTScore & reescalado; camada e base não informadas & Sem reescala, camada 24. Não comparável numericamente. \\
+Efeito & $\delta$ de Cliff ``pareado'', sem fórmula & \textit{Rank-biserial} pareada e diferença de vitórias. Escalas diferentes. \\
+Geração & parâmetros e motor não informados & Gulosa, 512 \textit{tokens}, llama.cpp; decisões nossas. \\
+Pós-proc. & ``consistente'', sem regras & Só remoção de espaços; saída bruta avaliada. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Resultados}
+
+\subsection{Métricas agregadas}
+A Tabela~\ref{tab:metricas} e a Figura~\ref{fig:tamanho} trazem as métricas de cada configuração. Nenhuma das 27.108 traduções teve erro de inferência. As notas do FLORES são mais altas que as do OPUS-100 nos modelos que de fato traduzem, o que é coerente com a natureza dos conjuntos: frases longas e bem formadas no FLORES, falas curtas de legendas no OPUS.
+
+\begin{table}[!tbp]
+\centering
+\caption{Métricas de corpus por configuração (BERTSc.\ = BERTScore F1 sem reescala).}
+\label{tab:metricas}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{FLORES-101 ($n=1.012$)} & \multicolumn{3}{c}{OPUS-100 ($n=2.000$)} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Modelo & Precisão & BLEU & chrF & BERTSc. & BLEU & chrF & BERTSc. \\
+\midrule
+135M & FP16   & 0,17 & 9,38 & 0,479 & 0,20 & 7,27 & 0,485 \\
+     & Q8\_0  & 0,18 & 9,63 & 0,482 & 0,18 & 7,36 & 0,489 \\
+     & Q4\_K\_M & 0,18 & 9,16 & 0,487 & 0,19 & 7,34 & 0,516 \\
+\midrule
+360M & FP16   & 3,05 & 24,75 & 0,640 & 2,18 & 20,01 & 0,649 \\
+     & Q8\_0  & 3,15 & 24,63 & 0,640 & 2,26 & 19,98 & 0,651 \\
+     & Q4\_K\_M & 1,75 & 20,12 & 0,609 & 1,35 & 16,24 & 0,630 \\
+\midrule
+1,7B & FP16   & 17,55 & 45,10 & 0,762 & 12,79 & 37,49 & 0,737 \\
+     & Q8\_0  & 17,06 & 44,88 & 0,760 & 12,43 & 37,35 & 0,735 \\
+     & Q4\_K\_M & 14,74 & 42,01 & 0,737 & 12,16 & 35,15 & 0,714 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figuras/fig1_qualidade_tamanho.pdf}
+\caption{Qualidade em função do tamanho do modelo, por precisão. As curvas de FP16 e Q8\_0 praticamente coincidem.}
+\label{fig:tamanho}
+\end{figure}
+
+\subsection{Efeito do tamanho}
+Todas as comparações entre tamanhos na mesma precisão foram significativas (p ajustado $<10^{-124}$), nos dois conjuntos e nas três precisões. A Tabela~\ref{tab:tamanho} mostra os resultados em FP16. O ganho não é linear: o 135M fica praticamente no piso do BLEU, e a passagem de 360M para 1,7B multiplica o BLEU do FLORES por 5,7.
+
+\begin{table}[!tbp]
+\centering
+\caption{Comparação entre tamanhos em FP16 (BERTScore F1; diferença = menor $-$ maior).}
+\label{tab:tamanho}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Comparação & Conjunto & Diferença & Vitórias do maior & \textit{Rank-biserial} \\
+\midrule
+135M vs.\ 360M & FLORES & $-0{,}161$ & 928 de 1.012 & $-0{,}92$ \\
+360M vs.\ 1,7B & FLORES & $-0{,}122$ & 897 de 1.012 & $-0{,}86$ \\
+135M vs.\ 1,7B & FLORES & $-0{,}282$ & 997 de 1.012 & $-0{,}99$ \\
+135M vs.\ 360M & OPUS & $-0{,}164$ & 1.792 de 2.000 & $-0{,}89$ \\
+360M vs.\ 1,7B & OPUS & $-0{,}088$ & 1.588 de 2.000 & $-0{,}74$ \\
+135M vs.\ 1,7B & OPUS & $-0{,}251$ & 1.952 de 2.000 & $-0{,}99$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Efeito da quantização}
+O teste de Friedman foi significativo para o BERTScore nos seis cenários ($p<10^{-9}$). A Tabela~\ref{tab:quant} mostra as comparações com o FP16. O Q8\_0 não se distinguiu do FP16 em nenhum caso, e a maior diferença absoluta foi de 0,004. O Q4\_K\_M piorou de forma significativa o 360M e o 1,7B, com efeito entre pequeno e médio. A perda relativa de BLEU foi maior no modelo menor: $-43\%$ no 360M e $-16\%$ no 1,7B no FLORES, e $-38\%$ e $-5\%$ no OPUS. No 135M a direção se inverte, o que a Seção~\ref{sec:falhas} explica.
+
+\begin{table}[!tbp]
+\centering
+\caption{Diferença média de BERTScore F1 por frase (FP16 $-$ quantizado). Sig.: rejeição após Holm.}
+\label{tab:quant}
+\small
+\begin{tabular}{@{}llrcrcr@{}}
+\toprule
+& & \multicolumn{2}{c}{FP16 -- Q8\_0} & \multicolumn{3}{c}{FP16 -- Q4\_K\_M} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-7}
+Modelo & Conjunto & Dif. & Sig. & Dif. & Sig. & \textit{Rank-biserial} \\
+\midrule
+135M & FLORES & $-0{,}003$ & não & $-0{,}008$ & sim* & $-0{,}13$ \\
+135M & OPUS   & $-0{,}004$ & não & $-0{,}031$ & sim* & $-0{,}29$ \\
+360M & FLORES & $+0{,}000$ & não & $+0{,}031$ & sim & $+0{,}31$ \\
+360M & OPUS   & $-0{,}001$ & não & $+0{,}019$ & sim & $+0{,}17$ \\
+1,7B & FLORES & $+0{,}001$ & não & $+0{,}025$ & sim & $+0{,}35$ \\
+1,7B & OPUS   & $+0{,}002$ & não & $+0{,}022$ & sim & $+0{,}33$ \\
+\bottomrule
+\multicolumn{7}{@{}l}{\footnotesize * Significativa a favor do Q4\_K\_M.}
+\end{tabular}
+\end{table}
+
+\subsection{Comparação com o artigo original}
+O artigo original não publica valores por modelo da família SmolLM2, apenas a média e o desvio padrão entre as suas nove variantes (tamanho $\times$ precisão) e algumas observações no texto. A Tabela~\ref{tab:comparacao} e a Figura~\ref{fig:comparacao} comparam esses valores com os nossos, calculados da mesma forma sobre as nove variantes da Tabela~\ref{tab:metricas}.
+
+\begin{table}[!tbp]
+\centering
+\caption{Artigo original~\cite{tamiosso2026} vs.\ replicação, família SmolLM2 (média $\pm$ desvio padrão entre as 9 variantes). \nc{} = não comparável.}
+\label{tab:comparacao}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Resultado & Artigo original & Replicação \\
+\midrule
+BLEU, FLORES & $4{,}20 \pm 5{,}18$ & $6{,}43 \pm 7{,}64$ \\
+chrF, FLORES & $24{,}23 \pm 13{,}96$ & $25{,}52 \pm 15{,}17$ \\
+BLEU, OPUS & $2{,}44 \pm 3{,}40$ & $4{,}86 \pm 5{,}76$ \\
+chrF, OPUS & $14{,}70 \pm 11{,}97$ & $20{,}91 \pm 12{,}87$ \\
+BERTScore F1, FLORES / OPUS & $0{,}65$ / $0{,}65$ (reescalado) & $0{,}62$ / $0{,}62$ (bruto; \nc) \\
+\midrule
+Maior perda do Q8\_0 (BERTScore) & 0,0069 (todas as famílias) & 0,004 \\
+Q4\_K\_M significativo & 6/15 (FLORES) e 9/15 (OPUS) configurações, todas as famílias & 2 de 3 tamanhos com perda em cada conjunto; o 135M com ``ganho'' \\
+Efeito 135M vs.\ 1,7B & $\delta=0{,}99$ & $|r_{rb}|=0{,}99$ nos dois conjuntos \\
+135M não segue a instrução & sim (relato qualitativo) & sim (Seção~\ref{sec:falhas}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.62\textwidth]{figuras/fig3_artigo_vs_replicacao.pdf}
+\caption{Médias da família SmolLM2 no artigo original e na replicação. As barras de erro são o desvio padrão entre as nove variantes.}
+\label{fig:comparacao}
+\end{figure}
+
+\subsection{Modos de falha (extensão)}
+\label{sec:falhas}
+O \textit{pipeline} sinaliza saídas truncadas (que atingiram 512 \textit{tokens} sem parar), em idioma suspeito (detectado pelo \texttt{langdetect}) e com explicação extra. No FLORES em FP16, 66,6\% das saídas do 135M foram truncadas, contra 9,2\% no 360M e 0,8\% no 1,7B. O 135M entra em laços de repetição (``para o que não precisamos para o que não precisamos\ldots'') ou devolve a frase em inglês; o 360M repete partes do \textit{prompt}, como ``Text:'' e ``Translation:'', em 5\% a 8\% das saídas do FLORES; o 1,7B produz traduções fluentes.
+
+Esses dados explicam por que o Q4\_K\_M parece melhorar o 135M: ele reduz as saídas truncadas de 67\% para 50\% no FLORES. Com menos texto degenerado, o BERTScore bruto sobe, mas a tradução não melhora, pois o BLEU continua em 0,18. Nas saídas sem nenhuma sinalização, o BERTScore do Q4\_K\_M chega a ser menor que o do FP16 (0,569 contra 0,581, com 285 e 165 frases). No 1,7B, a quantização de 4 bits aumenta as cópias da frase original (idioma suspeito de 3,3\% para 9,7\% no FLORES) e também piora as traduções que não foram sinalizadas (BERTScore de 0,776 para 0,762). No OPUS, o detector de idioma erra muito em falas curtas, então só o usamos para comparar configurações.
+
+\subsection{Eficiência (extensão)}
+\label{sec:eficiencia}
+O artigo original não reporta custo computacional. A Tabela~\ref{tab:eficiencia} e a Figura~\ref{fig:vazao} mostram o tamanho dos arquivos, o pico de memória residente do servidor e a vazão (\textit{tokens} gerados por segundo) no FLORES. Usamos a vazão, e não o tempo por frase, porque o 135M gera até 512 \textit{tokens} em laços e fica mais lento por frase que o 360M.
+
+\begin{table}[!tbp]
+\centering
+\caption{Armazenamento, memória e vazão no FLORES-101.}
+\label{tab:eficiencia}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Modelo & Precisão & GGUF (MB) & Redução & Pico de RSS (MB) & \textit{Tokens}/s \\
+\midrule
+135M & FP16 & 271 & -- & 364 & 231 \\
+     & Q8\_0 & 145 & $-47\%$ & 251 & 267 \\
+     & Q4\_K\_M & 106 & $-61\%$ & 213 & 309 \\
+360M & FP16 & 726 & -- & 801 & 158 \\
+     & Q8\_0 & 386 & $-47\%$ & 462 & 201 \\
+     & Q4\_K\_M & 271 & $-63\%$ & 346 & 219 \\
+1,7B & FP16 & 3.425 & -- & 3.501 & 46 \\
+     & Q8\_0 & 1.820 & $-47\%$ & 1.896 & 77 \\
+     & Q4\_K\_M & 1.056 & $-69\%$ & 1.388 & 99 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.55\textwidth]{figuras/fig2_bleu_vazao.pdf}
+\caption{BLEU \textit{versus} vazão no FLORES-101. As linhas ligam as três precisões de cada tamanho.}
+\label{fig:vazao}
+\end{figure}
+
+No 1,7B, o Q8\_0 custa 0,49 ponto de BLEU (diferença não significativa) e, em troca, gera 1,7 vez mais rápido com quase metade da memória: foi o melhor equilíbrio observado. O Q4\_K\_M dobra a velocidade, mas perde 2,8 pontos de BLEU. A inspeção dos metadados mostrou ainda que o ``Q4\_K\_M'' não é o mesmo em todos os tamanhos: no 135M e no 360M, a maioria dos tensores ficou em Q5\_0 (166 de 272 e 176 de 290), enquanto no 1,7B o arquivo combina apenas Q4\_K e Q6\_K (144 e 25 tensores). A causa provável, ainda não verificada, são dimensões internas que não são múltiplas de 256.
+
+% =====================================================================
+\section{Discussão}
+
+\textbf{Os resultados foram reproduzidos?} Nas conclusões qualitativas, sim. Como no artigo original, o Q8\_0 não trouxe perda significativa (maior diferença de 0,004, abaixo do máximo de 0,0069 relatado), o Q4\_K\_M degradou os modelos de menor capacidade, o efeito do tamanho entre 135M e 1,7B foi praticamente máximo ($|r_{rb}|=0{,}99$, como o $\delta=0{,}99$ do artigo) e o 135M não seguiu a instrução. A conclusão do artigo de que o tamanho se correlaciona fracamente com a qualidade não é contradita: ela se refere a comparações entre famílias, e nós avaliamos uma só.
+
+\textbf{Diferenças e possíveis causas.} Numericamente, o chrF do FLORES ficou próximo do original (25,5 contra 24,2, bem dentro do desvio padrão), mas o BLEU do FLORES e as duas métricas do OPUS ficaram acima. Para o OPUS, a causa mais provável é o conjunto de dados: usamos os 2.000 pares do teste público, enquanto o artigo usou 9.271 pares obtidos por um procedimento não descrito. Para as demais diferenças, as hipóteses são as decisões que o artigo não especifica e que tivemos de tomar: o limite de 512 \textit{tokens}, a decodificação gulosa, o motor de inferência e o pós-processamento. Quanto ao tamanho de efeito, a \textit{rank-biserial} pondera a magnitude das diferenças e não está na mesma escala do $\delta$ de Cliff, então não aplicamos os limiares do artigo (por exemplo, $|\delta|<0{,}147$ como desprezível). A diferença de vitórias, mais próxima de uma dominância pareada, está disponível no repositório.
+
+\textbf{Limitações.} (i) Avaliamos a saída bruta, o que mistura a capacidade de traduzir com a obediência ao formato e penaliza mais os modelos pequenos. (ii) O BERTScore sem reescala comprime a escala: textos degenerados ou em inglês ainda recebem cerca de 0,5. (iii) Usamos um único \textit{prompt} e decodificação gulosa. (iv) O efeito do tamanho se confunde com o volume de treinamento, e o Q4\_K\_M não é uniforme entre os tamanhos. (v) Tempos e memória valem só para a nossa máquina.
+
+\textbf{Dificuldades.} Sem repositório dos autores, reconstruímos o \textit{pipeline} e documentamos como adaptações os detalhes não especificados; interrupções no Windows foram contornadas pela retomada.
+
+\textbf{O que a extensão acrescentou.} Mostrou que a aparente melhora do 135M com 4 bits é um artefato do BERTScore, quantificou a troca entre qualidade e custo que o artigo só discute qualitativamente e revelou que ``Q4\_K\_M'' designa composições diferentes conforme o tamanho.
+
+% =====================================================================
+\section{Considerações finais e trabalhos futuros}
+
+Replicamos o subconjunto SmolLM2 do estudo de Tamiosso, Nunes e Balreira~\cite{tamiosso2026} e confirmamos suas conclusões principais: o Q8\_0 é uma compressão praticamente sem perdas e oferece o melhor equilíbrio entre qualidade e custo, enquanto o Q4\_K\_M tem custo mensurável nos modelos pequenos. Os valores numéricos ficaram próximos no chrF do FLORES e acima nos demais casos, diferenças que atribuímos ao conjunto OPUS menor e às decisões de protocolo não especificadas pelo artigo. Como trabalhos futuros, pretendemos: reavaliar as saídas com pós-processamento (primeira linha, remoção do eco do \textit{prompt}) para separar formato de tradução; reportar o BERTScore com um valor de base próprio; testar outros esquemas de 4 bits para separar o número de bits da composição do arquivo; incluir outra família de modelos para testar a conclusão sobre escala entre famílias; e fazer uma análise qualitativa de erros nas frases com maior perda.
+
+O código, os dados (ou os \textit{scripts} para obtê-los), os resultados e os registros de execução estão em \url{https://github.com/ValdirJunior13/traducao_slm}.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}

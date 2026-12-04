@@ -15,7 +15,7 @@ outputs/
 data/
 datasets/
 
-# Arquivos compactados
+# Arquivos compactados (os resultados vão descompactados em resultados/)
 *.zip
 *.tar
 *.gz
@@ -29,3 +29,12 @@ __pycache__/
 .env
 .env.*
 !.env.example
+# Artefatos de compilação do LaTeX
+artigo/*.aux
+artigo/*.log
+artigo/*.out
+artigo/*.bbl
+artigo/*.blg
+artigo/*.fls
+artigo/*.fdb_latexmk
+artigo/figuras/*.png
